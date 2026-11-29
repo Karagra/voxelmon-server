@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>API reference · VoxelMon Server</title>
-<link rel="stylesheet" href="style.css?v=022d1dc5ba">
+<link rel="stylesheet" href="style.css?v=9fb854e4f3">
 <script>try{document.documentElement.dataset.lang=localStorage.getItem("voxelmon-lang")||"rs"}catch(e){document.documentElement.dataset.lang="rs"}</script>
 </head>
 <body>
@@ -58,13 +58,14 @@
 <li><a href="api-battle.html">Battle</a></li>
 <li><a href="api-types.html">Types</a></li>
 </ul>
+<div class="lang-pick"><span>Code in</span><div class="lang" role="group" aria-label="Language"><button type="button" data-set="rs">Rust</button><button type="button" data-set="java">Java</button></div></div>
 </nav>
 <div class="page">
-<header><label class="menu-button" for="menu" aria-label="Menu">☰</label><div class="crumbs"><a href="index.html">Docs</a> » API reference » API reference</div><div class="lang" role="group" aria-label="Language"><button type="button" data-set="rs">Rust</button><button type="button" data-set="java">Java</button></div></header>
+<header><label class="menu-button" for="menu" aria-label="Menu">☰</label><div class="crumbs"><a href="index.html">Docs</a> » API reference » API reference</div></header>
 <main>
 <h1>API reference</h1>
 <div class="note"><strong>Being built.</strong> 317 of 323 calls and 19 of 55 events work on servers today; every page marks the rest <span class="soon">not yet</span>.</div>
-<p class="lead">Every type a plugin uses, the same in Rust and Java: pick the language at the top of the page and every signature follows. The <a href="api-events.html">Events</a> page lists everything a plugin can react to.</p>
+<p class="lead">Every type a plugin uses, the same in Rust and Java: pick the language at the bottom of the side menu and every signature follows. The <a href="api-events.html">Events</a> page lists everything a plugin can react to.</p>
 <p>In Rust a call returns <code>voxelmon::Result&lt;T&gt;</code>; in Java it throws <code>ApiException</code>, and a value that may be missing is an <code>Optional</code>. A <span class="need">need</span> beside a method names what the plugin's manifest must ask for (<a href="api-basics.html#needs">needs</a>); everything else only reads.</p>
 <table class="ref"><tr><th>Page</th><th>What it is</th></tr>
 <tr><td><a href="api-events.html">Events</a></td><td>Everything a plugin can react to. Some events come before something happens and can stop it; the rest say it has happened.</td></tr>
@@ -98,6 +99,6 @@
 <div class="pager"><a class="prev" href="content-packs.html">← Content packs</a><a class="next" href="api-events.html">Events →</a></div>
 <footer>VoxelMon is made by K-Gaming Network. <a href="https://github.com/Karagra/voxelmon-server/releases">Downloads</a> · <a href="https://karagra.github.io/voxelmon-legal/">Privacy policy</a> · <a href="https://karagra.github.io/voxelmon-legal/terms-of-service.html">Terms of service</a></footer>
 </div>
-<script src="search.js?v=022d1dc5ba"></script>
+<script src="search.js?v=9fb854e4f3"></script>
 </body>
 </html>

@@ -265,7 +265,23 @@ td.sig code a:hover { text-decoration: underline; }
 p.kind { color: var(--muted); font-size: 0.92em; margin-top: 0; }
 p.kind code { font-size: 0.95em; }
 
-/* Rust | Java: the reader's choice (html data-lang, kept in localStorage by search.js). */
+/* Rust | Java: the reader's choice (html data-lang, kept in localStorage by search.js), picked
+   at the foot of the side menu, which stays in view however long the menu is. */
+nav .lang-pick {
+  position: sticky;
+  bottom: -24px;
+  margin: 18px -10px -24px;
+  padding: 12px 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--surface);
+  border-top: 1px solid var(--rule);
+  border-radius: 0 0 20px 20px;
+  color: var(--muted);
+  font-weight: 600;
+}
 .lang {
   margin-left: auto;
   display: inline-flex;

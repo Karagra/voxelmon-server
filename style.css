@@ -1,54 +1,46 @@
-/* The VoxelMon server docs: a floating sidebar with search and captioned sections, the page
-   beside it with breadcrumbs and previous/next. Cool greys, near-black and cobalt; soft corners. */
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap");
+/* The VoxelMon server docs: a floating sidebar with search and sections that fold, the page
+   beside it with breadcrumbs and previous/next, and the page's outline at its right on a wide
+   screen. Cool greys, near-black and cobalt. */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("fonts/bricolage-grotesque-latin.woff2") format("woff2");
+}
 
+/* Every colour is written once as light-dark(light, dark). The page follows the reader's
+   system unless they choose a theme in the side menu (html data-theme, kept by search.js). */
 :root {
   color-scheme: light dark;
-  --text: #16191d;
-  --muted: #5b6370;
-  --bg: #f3f4f6;
-  --surface: #ffffff;
-  --sunk: #eaecf0;
-  --rule: #dcdfe5;
-  --accent: #2456c9;
-  --accent-soft: #e2e9f8;
-  --accent-ink: #1a3f96;
-  --type: #3a63a8;
-  --need-bg: #dbe4f5;
-  --need-ink: #23417e;
-  --soon-bg: #e6e8ec;
-  --soon-ink: #5b6370;
-  --scroll: #c3c8d1;
-  --scroll-hover: #2456c9;
-  --shadow: 0 1px 2px rgba(15, 20, 30, 0.05), 0 6px 20px rgba(15, 20, 30, 0.06);
-  --side: 296px;
+  --text: light-dark(#16191d, #e5e8ec);
+  --muted: light-dark(#5b6370, #949ba6);
+  --bg: light-dark(#f3f4f6, #0b0d10);
+  --surface: light-dark(#ffffff, #13161b);
+  --sunk: light-dark(#eaecf0, #1b1f26);
+  --rule: light-dark(#dcdfe5, #262b33);
+  --accent: light-dark(#2456c9, #6f9ffa);
+  --accent-soft: light-dark(#e2e9f8, #172338);
+  --accent-ink: light-dark(#1a3f96, #a8c4ff);
+  --on-accent: light-dark(#ffffff, #0b0d10);
+  --type: light-dark(#3a63a8, #8fb0e8);
+  --need-bg: light-dark(#dbe4f5, #1c2a44);
+  --need-ink: light-dark(#23417e, #a8c4ff);
+  --soon-bg: light-dark(#e6e8ec, #22262d);
+  --soon-ink: light-dark(#5b6370, #a3aab4);
+  --scroll: light-dark(#c3c8d1, #3c4452);
+  --scroll-hover: light-dark(#2456c9, #6f9ffa);
+  --shadow: 0 1px 2px light-dark(rgba(15, 20, 30, 0.05), rgba(0, 0, 0, 0.4)),
+    0 6px 20px light-dark(rgba(15, 20, 30, 0.06), rgba(0, 0, 0, 0.35));
+  --side: 288px;
   --gap: 14px;
-  --radius: 14px;
-  --radius-s: 9px;
+  --radius: 10px;
+  --radius-s: 7px;
   --display: "Bricolage Grotesque", system-ui, sans-serif;
   --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #e5e8ec;
-    --muted: #949ba6;
-    --bg: #0b0d10;
-    --surface: #13161b;
-    --sunk: #1b1f26;
-    --rule: #262b33;
-    --accent: #6f9ffa;
-    --accent-soft: #172338;
-    --accent-ink: #a8c4ff;
-    --type: #8fb0e8;
-    --need-bg: #1c2a44;
-    --need-ink: #a8c4ff;
-    --soon-bg: #22262d;
-    --soon-ink: #a3aab4;
-    --scroll: #3c4452;
-    --scroll-hover: #6f9ffa;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
-  }
-}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 * { box-sizing: border-box; }
 html { scroll-padding-top: 20px; }
@@ -79,7 +71,7 @@ body {
 html::-webkit-scrollbar { width: 14px; }
 html::-webkit-scrollbar-track { background: var(--bg); }
 nav::-webkit-scrollbar { width: 10px; }
-nav::-webkit-scrollbar-track { margin: 16px 0 60px; }
+nav::-webkit-scrollbar-track { margin: 14px 0 92px; }
 @supports not selector(::-webkit-scrollbar) {
   * { scrollbar-width: thin; scrollbar-color: var(--scroll) transparent; }
   html { scrollbar-width: auto; scrollbar-color: var(--scroll) var(--bg); }
@@ -99,10 +91,12 @@ nav {
   overflow-y: auto;
   background: var(--surface);
   border: 1px solid var(--rule);
-  border-radius: 20px;
+  border-radius: 14px;
   box-shadow: var(--shadow);
   font-size: 0.93em;
-  padding: 6px 10px 24px;
+  padding: 6px 10px 0;
+  display: flex;
+  flex-direction: column;
 }
 nav .brand {
   display: flex;
@@ -122,7 +116,7 @@ nav .brand svg { flex-shrink: 0; }
   width: 100%;
   padding: 9px 14px;
   border: 1px solid var(--rule);
-  border-radius: 12px;
+  border-radius: 9px;
   background: var(--sunk);
   color: var(--text);
   font: inherit;
@@ -134,29 +128,50 @@ nav .brand svg { flex-shrink: 0; }
   margin-top: 8px;
   background: var(--surface);
   border: 1px solid var(--rule);
-  border-radius: 12px;
+  border-radius: 9px;
   box-shadow: var(--shadow);
   max-height: 60vh;
   overflow-y: auto;
   padding: 6px;
 }
-#results a { display: block; padding: 6px 10px; border-radius: 8px; color: var(--text); text-decoration: none; }
+#results a { display: block; padding: 6px 10px; border-radius: 6px; color: var(--text); text-decoration: none; }
 #results a:hover { background: var(--accent-soft); }
 #results span { display: block; font-size: 0.8em; color: var(--muted); }
-nav .caption {
-  margin: 22px 10px 6px;
-  font-size: 0.74em;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+/* A section of the menu folds: the one the reader is in is open, and the reference (27
+   pages) stays shut until wanted. search.js remembers what they opened for the visit. */
+nav details { margin-top: 10px; }
+nav summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 0.86em;
+  font-weight: 650;
   color: var(--muted);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
 }
+nav summary::-webkit-details-marker { display: none; }
+nav summary:hover { background: var(--sunk); color: var(--text); }
+nav summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-right: 3px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.15s;
+}
+nav details[open] > summary::after { transform: rotate(45deg); }
 nav ul { list-style: none; margin: 0; padding: 0; }
 nav li a {
   display: block;
   padding: 6px 10px;
   margin: 1px 0;
-  border-radius: 10px;
+  border-radius: 8px;
   color: var(--text);
   text-decoration: none;
 }
@@ -165,9 +180,43 @@ nav li.current > a { background: var(--accent-soft); color: var(--accent-ink); f
 nav li.current > ul { margin: 2px 0 6px 12px; padding-left: 8px; border-left: 2px solid var(--accent-soft); }
 nav li.current > ul a { padding: 4px 10px; color: var(--muted); font-size: 0.94em; }
 nav li.current > ul a:hover { color: var(--text); }
+/* The page's own outline is at the page's right on a wide screen (.toc), in the menu below. */
+@media (min-width: 1301px) { nav li.current > ul { display: none; } }
 
 /* Page */
-.page { margin-left: calc(var(--side) + var(--gap) * 2); max-width: 980px; padding: 0 44px; }
+.page {
+  margin-left: calc(var(--side) + var(--gap) * 2);
+  padding: 0 44px;
+  display: grid;
+  grid-template-columns: minmax(0, 900px) 200px;
+  column-gap: 44px;
+}
+.toc {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  max-height: 100vh;
+  overflow-y: auto;
+  padding: 64px 0 24px;
+  font-size: 0.88em;
+}
+.toc p { margin: 0 0 8px; font-weight: 650; color: var(--text); }
+.toc ul { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--rule); }
+.toc a {
+  display: block;
+  margin-left: -1px;
+  padding: 4px 0 4px 12px;
+  border-left: 2px solid transparent;
+  color: var(--muted);
+  text-decoration: none;
+  line-height: 1.35;
+}
+.toc a:hover { color: var(--text); }
+.toc a.here { color: var(--accent-ink); border-left-color: var(--accent); }
+@media (max-width: 1300px) {
+  .page { display: block; max-width: 980px; }
+  .toc { display: none; }
+}
 header {
   display: flex;
   align-items: center;
@@ -185,7 +234,7 @@ header {
   user-select: none;
   padding: 7px 11px;
   border: 1px solid var(--rule);
-  border-radius: 12px;
+  border-radius: 9px;
   background: var(--surface);
 }
 main { padding: 4px 0 32px; }
@@ -209,7 +258,7 @@ footer a { color: var(--muted); }
 @media (max-width: 900px) {
   nav { display: none; z-index: 3; width: min(320px, calc(100vw - 2 * var(--gap))); }
   #menu:checked ~ nav { display: block; }
-  .page { margin-left: 0; padding: 0 16px; }
+  .page { margin-left: 0; padding: 0 16px; max-width: none; }
   .menu-button { display: inline-block; }
 }
 
@@ -221,7 +270,7 @@ h3 { font-size: 1.12em; margin: 1.7em 0 0.4em; font-weight: 600; }
 .lead { color: var(--muted); font-size: 1.1em; max-width: 46em; }
 p, li { max-width: 46em; }
 code, pre { font-family: var(--mono); font-size: 0.86em; }
-code { background: var(--sunk); padding: 2px 6px; border-radius: 6px; }
+code { background: var(--sunk); padding: 2px 6px; border-radius: 5px; }
 pre {
   background: var(--surface);
   border: 1px solid var(--rule);
@@ -251,10 +300,8 @@ th, td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--rul
 tr:last-child > td { border-bottom: 0; }
 th {
   background: var(--sunk);
-  font-size: 0.8em;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: 0.92em;
+  font-weight: 650;
   color: var(--muted);
 }
 tbody tr:hover > td, table > tr:hover > td { background: color-mix(in srgb, var(--sunk) 45%, transparent); }
@@ -262,6 +309,8 @@ tr:target > td { background: var(--accent-soft); }
 td code { white-space: nowrap; }
 table.ref td.type { white-space: nowrap; font-family: var(--mono); font-size: 0.86em; color: var(--type); }
 table.ref td.type a { color: var(--type); }
+/* A signature keeps room to be read on one or two lines beside a long description. */
+table.ref td.sig { width: 46%; min-width: 17em; }
 td.sig code { white-space: pre-wrap; word-break: break-word; background: none; padding: 0; color: var(--text); }
 td.sig code a { color: var(--type); text-decoration: none; }
 td.sig code a:hover { text-decoration: underline; }
@@ -270,10 +319,11 @@ td.sig code a:hover { text-decoration: underline; }
 .need, .soon {
   display: inline-block;
   margin-left: 6px;
-  padding: 1px 8px;
-  border-radius: 999px;
-  font-size: 0.72em;
-  font-weight: 650;
+  padding: 1px 7px;
+  border-radius: 5px;
+  font-family: var(--mono);
+  font-size: 0.74em;
+  font-weight: 600;
   vertical-align: middle;
   white-space: nowrap;
 }
@@ -292,49 +342,55 @@ td.sig code a:hover { text-decoration: underline; }
 p.kind { color: var(--muted); font-size: 0.92em; margin-top: 0; }
 p.kind code { font-size: 0.95em; }
 
-/* Rust | Java: the reader's choice (html data-lang, kept in localStorage by search.js), picked
-   at the foot of the side menu, which stays in view however long the menu is. */
-nav .lang-pick {
+/* The reader's two choices, at the foot of the side menu where they stay in view: the
+   language code is shown in (html data-lang) and the theme (html data-theme). search.js keeps
+   both in localStorage. `.seg` is the switch they share with the tabs on a code window. */
+nav .prefs {
   position: sticky;
-  bottom: -24px;
-  margin: 18px -10px -24px;
-  padding: 12px 14px 16px;
-  display: flex;
+  bottom: 0;
+  margin: auto -10px 0;
+  padding: 10px 14px 12px;
+  display: grid;
+  grid-template-columns: auto 1fr;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  gap: 8px 10px;
   background: var(--surface);
   border-top: 1px solid var(--rule);
-  border-radius: 0 0 20px 20px;
+  border-radius: 0 0 14px 14px;
   color: var(--muted);
+  font-size: 0.9em;
   font-weight: 600;
 }
-.lang {
-  margin-left: auto;
+nav > * { flex-shrink: 0; }
+nav > details:last-of-type { margin-bottom: 14px; }
+.seg {
+  justify-self: end;
   display: inline-flex;
   gap: 2px;
-  padding: 3px;
+  padding: 2px;
   border: 1px solid var(--rule);
-  border-radius: 999px;
+  border-radius: 8px;
   background: var(--surface);
-  flex-shrink: 0;
 }
-.lang button {
+.seg button {
   font: inherit;
-  font-size: 0.86em;
+  font-size: 0.92em;
   font-weight: 600;
-  padding: 5px 14px;
+  padding: 3px 11px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 6px;
   background: transparent;
   color: var(--muted);
   cursor: pointer;
   transition: background 0.15s, color 0.15s;
 }
-.lang button:hover { color: var(--text); }
-html[data-lang="rs"] .lang [data-set="rs"], html[data-lang="java"] .lang [data-set="java"] {
+.seg button:hover { color: var(--text); }
+html[data-lang="rs"] .seg [data-set="rs"], html[data-lang="java"] .seg [data-set="java"],
+html:not([data-theme]) .seg [data-theme-set="auto"],
+html[data-theme="light"] .seg [data-theme-set="light"],
+html[data-theme="dark"] .seg [data-theme-set="dark"] {
   background: var(--accent);
-  color: var(--surface);
+  color: var(--on-accent);
 }
 html[data-lang="java"] .rs, html:not([data-lang="java"]) .java { display: none; }
 
@@ -355,18 +411,23 @@ html[data-lang="java"] .rs, html:not([data-lang="java"]) .java { display: none; 
   padding: 6px 8px 6px 16px;
   background: #181818;
   border-bottom: 1px solid #2b2d30;
-  font-size: 0.76em;
+  font-size: 0.82em;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: #8a93a1;
+}
+/* A Rust or Java window names both languages: the other one is a press away. */
+.codebar .seg { border-color: #2a323d; background: #1d232c; margin-left: -8px; }
+.codebar .seg button { padding: 2px 10px; border: 0; background: transparent; color: #8a93a1; }
+.codebar .seg button:hover { background: transparent; color: #e3e7ed; }
+html[data-lang="rs"] .codebar .seg [data-set="rs"], html[data-lang="java"] .codebar .seg [data-set="java"] {
+  background: #2456c9;
+  color: #fff;
 }
 .codebar button {
   font: inherit;
-  letter-spacing: 0.04em;
-  padding: 4px 12px;
+  padding: 3px 11px;
   border: 1px solid #2a323d;
-  border-radius: 999px;
+  border-radius: 6px;
   background: #1d232c;
   color: #c7cfdb;
   cursor: pointer;

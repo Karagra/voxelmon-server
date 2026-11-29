@@ -41,30 +41,115 @@ const INDEX=[{"t":"VoxelMon Dedicated Server","u":"index.html","k":"page"},{"t":
   });
 })();
 
-// Rust | Java: every signature follows the language chosen, remembered on this device. Other
-// open tabs follow a click at once, and a page brought back by Back or Forward reads it again.
+// The reader's two choices, remembered on this device: the language code is shown in (Rust |
+// Java, html data-lang) and the theme (system, light or dark, html data-theme). Other open
+// tabs follow a click at once, and a page brought back by Back or Forward reads them again.
+const LANG_KEY = "voxelmon-lang";
+const THEME_KEY = "voxelmon-theme";
+const stored = (key) => {
+  try { return localStorage.getItem(key); } catch (e) { return null; }
+};
+const store = (key, value) => {
+  try {
+    if (value === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, value);
+  } catch (e) { /* private window */ }
+};
+const showLang = (lang) => {
+  if (lang === "rs" || lang === "java") document.documentElement.dataset.lang = lang;
+};
+const setLang = (lang) => {
+  showLang(lang);
+  store(LANG_KEY, lang);
+};
+const showTheme = (theme) => {
+  if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+  else delete document.documentElement.dataset.theme;
+};
 (() => {
-  const KEY = "voxelmon-lang";
-  const show = (lang) => {
-    if (lang === "rs" || lang === "java") document.documentElement.dataset.lang = lang;
-  };
-  const saved = () => {
-    try { return localStorage.getItem(KEY); } catch (e) { return null; }
-  };
-  for (const button of document.querySelectorAll(".lang button")) {
+  for (const button of document.querySelectorAll(".prefs [data-set]")) {
+    button.addEventListener("click", () => setLang(button.dataset.set));
+  }
+  for (const button of document.querySelectorAll(".prefs [data-theme-set]")) {
     button.addEventListener("click", () => {
-      show(button.dataset.set);
-      try { localStorage.setItem(KEY, button.dataset.set); } catch (e) { /* private window */ }
+      const theme = button.dataset.themeSet;
+      showTheme(theme);
+      store(THEME_KEY, theme === "auto" ? null : theme);
     });
   }
   window.addEventListener("storage", (event) => {
-    if (event.key === KEY) show(event.newValue);
+    if (event.key === LANG_KEY) showLang(event.newValue);
+    if (event.key === THEME_KEY) showTheme(event.newValue);
   });
-  window.addEventListener("pageshow", () => show(saved()));
+  window.addEventListener("pageshow", () => {
+    showLang(stored(LANG_KEY));
+    showTheme(stored(THEME_KEY));
+  });
+})();
+
+// The side menu: a section the reader opened or shut stays so for the visit, and the page
+// they are on is in view however long the menu is.
+(() => {
+  const KEY = "voxelmon-menu";
+  let kept = {};
+  try { kept = JSON.parse(sessionStorage.getItem(KEY)) || {}; } catch (e) { kept = {}; }
+  for (const section of document.querySelectorAll("nav details[data-section]")) {
+    const name = section.dataset.section;
+    const here = section.querySelector("li.current") !== null;
+    if (!here && name in kept) section.open = kept[name];
+    // Only what the reader pressed is kept: a section open because its page is shown is not.
+    section.querySelector("summary").addEventListener("click", () => {
+      setTimeout(() => {
+        kept[name] = section.open;
+        try { sessionStorage.setItem(KEY, JSON.stringify(kept)); } catch (e) { /* private window */ }
+      }, 0);
+    });
+  }
+  const current = document.querySelector("nav li.current > a");
+  const menu = document.querySelector("nav");
+  if (current && menu) {
+    const link = current.getBoundingClientRect();
+    const box = menu.getBoundingClientRect();
+    if (link.bottom > box.bottom - 110 || link.top < box.top) {
+      menu.scrollTop += link.top - box.top - box.height / 3;
+    }
+  }
+})();
+
+// The page's outline at its right: the section being read is marked as the page scrolls.
+(() => {
+  const links = [...document.querySelectorAll(".toc a")];
+  if (!links.length) return;
+  const headings = links
+    .map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+    .filter(Boolean);
+  let waiting = false;
+  const mark = () => {
+    waiting = false;
+    let here = null;
+    for (const heading of headings) {
+      if (heading.offsetParent === null) continue; // the other language's
+      if (heading.getBoundingClientRect().top <= 120) here = heading;
+    }
+    const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (atEnd) here = headings.filter((h) => h.offsetParent !== null).pop() || here;
+    for (const link of links) {
+      link.classList.toggle("here", here !== null && link.hash === "#" + here.id);
+    }
+  };
+  window.addEventListener("scroll", () => {
+    if (!waiting) {
+      waiting = true;
+      requestAnimationFrame(mark);
+    }
+  }, { passive: true });
+  mark();
 })();
 
 // Code blocks as small terminal-style windows: a title bar naming what is in them and a Copy
 // button. A Rust or Java block's class moves to its window, so the language switch hides both.
+// A window of Rust or Java that has a twin in the other language names both in its title bar:
+// pressing the other switches every page's language, with the twin kept where this one was.
 (() => {
   const kind = (pre) => {
     if (pre.classList.contains("rs")) return "Rust";
@@ -157,8 +242,21 @@ const INDEX=[{"t":"VoxelMon Dedicated Server","u":"index.html","k":"page"},{"t":
     const code = pre.querySelector("code") || pre;
     code.innerHTML = out;
   };
+  const switchFrom = (box, lang) => {
+    const top = box.getBoundingClientRect().top;
+    setLang(lang);
+    const wanted = lang === "rs" ? "Rust" : "Java";
+    const twins = [...document.querySelectorAll(`.codebox[data-kind="${wanted}"]`)]
+      .filter((other) => other.offsetParent !== null);
+    // The twin is the nearest window of the other language: after a Rust one, before a Java one.
+    const after = twins.find((other) => box.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING);
+    const before = twins.filter((other) => box.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_PRECEDING).pop();
+    const twin = lang === "java" ? after || before : before || after;
+    if (twin) window.scrollBy(0, twin.getBoundingClientRect().top - top);
+  };
   for (const pre of document.querySelectorAll("main pre")) {
     const name = kind(pre);
+    const twinned = (name === "Rust" || name === "Java") && pre.closest(".rs, .java") !== null;
     const box = document.createElement("div");
     box.className = "codebox";
     box.dataset.kind = name;
@@ -170,8 +268,22 @@ const INDEX=[{"t":"VoxelMon Dedicated Server","u":"index.html","k":"page"},{"t":
     }
     const bar = document.createElement("div");
     bar.className = "codebar";
-    const label = document.createElement("span");
+    let label = document.createElement("span");
     label.textContent = name;
+    if (twinned) {
+      label = document.createElement("div");
+      label.className = "seg";
+      label.setAttribute("role", "group");
+      label.setAttribute("aria-label", "Language");
+      for (const [lang, text] of [["rs", "Rust"], ["java", "Java"]]) {
+        const tab = document.createElement("button");
+        tab.type = "button";
+        tab.dataset.set = lang;
+        tab.textContent = text;
+        tab.addEventListener("click", () => switchFrom(box, lang));
+        label.append(tab);
+      }
+    }
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = "Copy";

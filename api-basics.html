@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Writing a plugin · VoxelMon Server</title>
-<link rel="stylesheet" href="style.css?v=c8d02ed0f9">
-<script>try{document.documentElement.dataset.lang=localStorage.getItem("voxelmon-lang")||"rs"}catch(e){document.documentElement.dataset.lang="rs"}</script>
+<link rel="stylesheet" href="style.css?v=c8d1a83074">
+<script>(function(){var d=document.documentElement;d.dataset.lang="rs";try{var s=localStorage;if(s.getItem("voxelmon-lang")==="java")d.dataset.lang="java";var t=s.getItem("voxelmon-theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}})()</script>
 </head>
 <body>
 <input type="checkbox" id="menu" hidden>
 <nav aria-label="Site">
 <a class="brand" href="index.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 21 7.5 12 12.5 3 7.5Z" fill="#7ea6f5"/><path d="M3 7.5 12 12.5V22L3 17Z" fill="#1d3f8f"/><path d="M21 7.5 12 12.5V22L21 17Z" fill="#2d5fcf"/></svg>VoxelMon Server</a>
 <div class="search"><input type="search" id="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><div id="results"></div></div>
-<p class="caption">Running a server</p>
+<details data-section="running-a-server" open><summary>Running a server</summary>
 <ul>
 <li><a href="index.html">Overview</a></li>
 <li><a href="install.html">Installing and running</a></li>
@@ -21,7 +21,8 @@
 <li><a href="network.html">Networking</a></li>
 <li><a href="docker.html">Docker</a></li>
 </ul>
-<p class="caption">Plugins and packs</p>
+</details>
+<details data-section="plugins-and-packs" open><summary>Plugins and packs</summary>
 <ul>
 <li><a href="plugins.html">Overview</a></li>
 <li class="current"><a href="api-basics.html" aria-current="page">Writing a plugin</a>
@@ -41,7 +42,8 @@
 </li>
 <li><a href="content-packs.html">Content packs</a></li>
 </ul>
-<p class="caption">API reference</p>
+</details>
+<details data-section="api-reference"><summary>API reference</summary>
 <ul>
 <li><a href="api.html">Overview</a></li>
 <li><a href="api-events.html">Events</a></li>
@@ -71,13 +73,18 @@
 <li><a href="api-battle.html">Battle</a></li>
 <li><a href="api-types.html">Types</a></li>
 </ul>
-<div class="lang-pick"><span>Code in</span><div class="lang" role="group" aria-label="Language"><button type="button" data-set="rs">Rust</button><button type="button" data-set="java">Java</button></div></div>
+</details>
+<div class="prefs">
+<span>Code in</span><div class="seg" role="group" aria-label="Language"><button type="button" data-set="rs">Rust</button><button type="button" data-set="java">Java</button></div>
+<span>Theme</span><div class="seg" role="group" aria-label="Theme"><button type="button" data-theme-set="auto">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></div>
+</div>
 </nav>
 <div class="page">
+<div class="content">
 <header><label class="menu-button" for="menu" aria-label="Menu">☰</label><div class="crumbs"><a href="index.html">Docs</a> » Plugins and packs » Writing a plugin</div></header>
 <main>
 <h1>Writing a plugin</h1>
-<p class="lead">A first plugin in Rust or Java, then the parts every plugin has: its manifest, its lifecycle, its settings and its limits. Choose the language at the bottom of the side menu.</p>
+<p class="lead">A first plugin in Rust or Java, then the parts every plugin has: its manifest, its lifecycle, its settings and its limits. Choose the language at the foot of the side menu or on any code example.</p>
 
 <div class="rs">
 <h2 class="rs" id="your-first-plugin-rs">Your first plugin</h2>
@@ -332,6 +339,21 @@ server.events().onMenuPressed(event -&gt; {
 <div class="pager"><a class="prev" href="plugins.html">← Overview</a><a class="next" href="content-packs.html">Content packs →</a></div>
 <footer>VoxelMon is made by K-Gaming Network. <a href="https://github.com/Karagra/voxelmon-server/releases">Downloads</a> · <a href="https://karagra.github.io/voxelmon-legal/">Privacy policy</a> · <a href="https://karagra.github.io/voxelmon-legal/terms-of-service.html">Terms of service</a></footer>
 </div>
-<script src="search.js?v=c8d02ed0f9"></script>
+<aside class="toc" aria-label="On this page"><p>On this page</p>
+<ul>
+<li class="rs"><a href="#your-first-plugin-rs">Your first plugin</a></li>
+<li class="java"><a href="#your-first-plugin-java">Your first plugin</a></li>
+<li><a href="#where-plugins-go">Where plugins go</a></li>
+<li><a href="#the-manifest">The manifest</a></li>
+<li><a href="#lifecycle">Lifecycle</a></li>
+<li><a href="#settings-and-logging">Settings and logging</a></li>
+<li><a href="#values">Values</a></li>
+<li><a href="#your-first-menu">Your first menu</a></li>
+<li><a href="#wrist-tabs-hud-and-boss-bars">Wrist tabs, HUD and boss bars</a></li>
+<li><a href="#when-a-call-fails">When a call fails</a></li>
+<li><a href="#limits">Limits</a></li>
+</ul></aside>
+</div>
+<script src="search.js?v=c8d1a83074"></script>
 </body>
 </html>

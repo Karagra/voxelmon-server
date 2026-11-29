@@ -42,7 +42,8 @@ const INDEX=[{"t":"VoxelMon Dedicated Server","u":"index.html","k":"page"},{"t":
 })();
 
 // The reader's two choices, remembered on this device: the language code is shown in (Rust |
-// Java, html data-lang) and the theme (system, light or dark, html data-theme). Other open
+// Java, html data-lang; at the side menu's foot and on code windows) and the theme (system,
+// light or dark, html data-theme; at the page's top right). Other open
 // tabs follow a click at once, and a page brought back by Back or Forward reads them again.
 const LANG_KEY = "voxelmon-lang";
 const THEME_KEY = "voxelmon-theme";
@@ -70,7 +71,7 @@ const showTheme = (theme) => {
   for (const button of document.querySelectorAll(".prefs [data-set]")) {
     button.addEventListener("click", () => setLang(button.dataset.set));
   }
-  for (const button of document.querySelectorAll(".prefs [data-theme-set]")) {
+  for (const button of document.querySelectorAll("[data-theme-set]")) {
     button.addEventListener("click", () => {
       const theme = button.dataset.themeSet;
       showTheme(theme);
@@ -110,7 +111,7 @@ const showTheme = (theme) => {
   if (current && menu) {
     const link = current.getBoundingClientRect();
     const box = menu.getBoundingClientRect();
-    if (link.bottom > box.bottom - 110 || link.top < box.top) {
+    if (link.bottom > box.bottom - 70 || link.top < box.top) {
       menu.scrollTop += link.top - box.top - box.height / 3;
     }
   }

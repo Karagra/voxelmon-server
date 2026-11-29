@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Messages · VoxelMon Server</title>
-<link rel="stylesheet" href="style.css?v=9fb854e4f3">
+<link rel="stylesheet" href="style.css?v=c3c60235a5">
 <script>try{document.documentElement.dataset.lang=localStorage.getItem("voxelmon-lang")||"rs"}catch(e){document.documentElement.dataset.lang="rs"}</script>
 </head>
 <body>
@@ -12,7 +12,7 @@
 <nav aria-label="Site">
 <a class="brand" href="index.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 21 7.5 12 12.5 3 7.5Z" fill="#7ea6f5"/><path d="M3 7.5 12 12.5V22L3 17Z" fill="#1d3f8f"/><path d="M21 7.5 12 12.5V22L21 17Z" fill="#2d5fcf"/></svg>VoxelMon Server</a>
 <div class="search"><input type="search" id="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><div id="results"></div></div>
-<p class="caption">Getting started</p>
+<p class="caption">Running a server</p>
 <ul>
 <li><a href="index.html">Overview</a></li>
 <li><a href="install.html">Installing and running</a></li>
@@ -23,7 +23,7 @@
 </ul>
 <p class="caption">Plugins and packs</p>
 <ul>
-<li><a href="plugins.html">Introduction</a></li>
+<li><a href="plugins.html">Overview</a></li>
 <li><a href="api-basics.html">Writing a plugin</a></li>
 <li><a href="content-packs.html">Content packs</a></li>
 </ul>
@@ -43,7 +43,7 @@
 <li><a href="api-professions.html">Professions</a></li>
 <li class="current"><a href="api-messages.html" aria-current="page">Messages</a>
 <ul>
-<li><a href="#description">Description</a></li>
+<li><a href="#methods">Methods</a></li>
 <li><a href="#label">Label</a></li>
 <li><a href="#banner">Banner</a></li>
 <li><a href="#sound">Sound</a></li>
@@ -70,48 +70,49 @@
 <header><label class="menu-button" for="menu" aria-label="Menu">☰</label><div class="crumbs"><a href="index.html">Docs</a> » API reference » Messages</div></header>
 <main>
 <h1>Messages</h1>
-<div class="note ok"><strong>Available.</strong> Every call here works on servers today.</div>
-<p class="kind">Reached from the server: <code>server.messages()</code>.</p>
-<p>Telling players things: notices by the watch, large banners, floating labels in the world and sounds.</p>
-<table class="ref"><tr><th>Method</th><th>Description</th></tr>
-<tr id="messages-notice"><td class="sig"><code class="rs">fn notice(&amp;self, player: <a href="api-player.html">Player</a>, text: &amp;str) -&gt; Result&lt;()&gt;</code><code class="java">void notice(<a href="api-player.html">Player</a> player, String text)</code></td><td>A short notice by their watch, with a soft sound (at most 80 letters).</td></tr>
-<tr id="messages-notice-all"><td class="sig"><code class="rs">fn notice_all(&amp;self, text: &amp;str) -&gt; Result&lt;()&gt;</code><code class="java">void noticeAll(String text)</code></td><td>A notice to every player.</td></tr>
-<tr id="messages-banner"><td class="sig"><code class="rs">fn banner(&amp;self, player: <a href="api-player.html">Player</a>, banner: <a href="api-messages.html#banner">Banner</a>) -&gt; Result&lt;()&gt;</code><code class="java">void banner(<a href="api-player.html">Player</a> player, <a href="api-messages.html#banner">Banner</a> banner)</code></td><td>A banner before them.</td></tr>
-<tr id="messages-banner-all"><td class="sig"><code class="rs">fn banner_all(&amp;self, banner: <a href="api-messages.html#banner">Banner</a>) -&gt; Result&lt;()&gt;</code><code class="java">void bannerAll(<a href="api-messages.html#banner">Banner</a> banner)</code></td><td>A banner before every player.</td></tr>
-<tr id="messages-label"><td class="sig"><code class="rs">fn label(&amp;self, place: <a href="api-types.html#place">Place</a>, lines: Vec&lt;String&gt;) -&gt; Result&lt;<a href="api-messages.html#label">Label</a>&gt;</code><code class="java"><a href="api-messages.html#label">Label</a> label(<a href="api-types.html#place">Place</a> place, List&lt;String&gt; lines)</code></td><td>Text floating in the world, turned to each viewer (at most 4 lines of 32 letters).</td></tr>
-<tr id="messages-play-sound"><td class="sig"><code class="rs">fn play_sound(&amp;self, place: <a href="api-types.html#place">Place</a>, sound: <a href="api-messages.html#sound">Sound</a>) -&gt; Result&lt;()&gt;</code><code class="java">void playSound(<a href="api-types.html#place">Place</a> place, <a href="api-messages.html#sound">Sound</a> sound)</code></td><td>A sound heard by players near it, from there.</td></tr>
-</table>
-<h2 id="description">Description</h2><p>There is no text chat in VoxelMon, so plugins speak through these. Text may use any letters, numbers and common signs of English; others show as <code>?</code>. A notice is short and fades; a banner is large and brief, as a dungeon&#x27;s name is when entered; a label stays where it is put.</p>
+
+<p class="lead">Telling players things: notices by the watch, large banners, floating labels in the world and sounds.</p>
+<p>There is no text chat in VoxelMon, so plugins speak through these. Text may use any letters, numbers and common signs of English; others show as <code>?</code>. A notice is short and fades; a banner is large and brief, as a dungeon&#x27;s name is when entered; a label stays where it is put.</p>
+<p class="kind">You get one from <code>server.messages()</code>, and the same calls on a Player.</p>
+<h2 id="methods">Methods</h2>
+<div class="table"><table class="ref"><tr><th>Method</th><th>Description</th></tr>
+<tr id="messages-notice" data-name="Messages.notice"><td class="sig"><code class="rs">fn notice(&amp;self, player: <a href="api-player.html">Player</a>, text: &amp;str) -&gt; Result&lt;()&gt;</code><code class="java">void notice(<a href="api-player.html">Player</a> player, String text)</code></td><td>A short notice by their watch, with a soft sound (at most 80 letters).</td></tr>
+<tr id="messages-notice-all" data-name="Messages.notice_all"><td class="sig"><code class="rs">fn notice_all(&amp;self, text: &amp;str) -&gt; Result&lt;()&gt;</code><code class="java">void noticeAll(String text)</code></td><td>A notice to every player.</td></tr>
+<tr id="messages-banner" data-name="Messages.banner"><td class="sig"><code class="rs">fn banner(&amp;self, player: <a href="api-player.html">Player</a>, banner: <a href="api-messages.html#banner">Banner</a>) -&gt; Result&lt;()&gt;</code><code class="java">void banner(<a href="api-player.html">Player</a> player, <a href="api-messages.html#banner">Banner</a> banner)</code></td><td>A banner before them.</td></tr>
+<tr id="messages-banner-all" data-name="Messages.banner_all"><td class="sig"><code class="rs">fn banner_all(&amp;self, banner: <a href="api-messages.html#banner">Banner</a>) -&gt; Result&lt;()&gt;</code><code class="java">void bannerAll(<a href="api-messages.html#banner">Banner</a> banner)</code></td><td>A banner before every player.</td></tr>
+<tr id="messages-label" data-name="Messages.label"><td class="sig"><code class="rs">fn label(&amp;self, place: <a href="api-types.html#place">Place</a>, lines: Vec&lt;String&gt;) -&gt; Result&lt;<a href="api-messages.html#label">Label</a>&gt;</code><code class="java"><a href="api-messages.html#label">Label</a> label(<a href="api-types.html#place">Place</a> place, List&lt;String&gt; lines)</code></td><td>Text floating in the world, turned to each viewer (at most 4 lines of 32 letters).</td></tr>
+<tr id="messages-play-sound" data-name="Messages.play_sound"><td class="sig"><code class="rs">fn play_sound(&amp;self, place: <a href="api-types.html#place">Place</a>, sound: <a href="api-messages.html#sound">Sound</a>) -&gt; Result&lt;()&gt;</code><code class="java">void playSound(<a href="api-types.html#place">Place</a> place, <a href="api-messages.html#sound">Sound</a> sound)</code></td><td>A sound heard by players near it, from there.</td></tr>
+</table></div>
 <h2 id="label">Label</h2>
-<p class="kind">Handle: stands for something in the game; its calls fail with <code>Gone</code> once it is gone.</p>
 <p>Floating text a plugin placed.</p>
-<table class="ref"><tr><th>Method</th><th>Description</th></tr>
-<tr id="label-set-lines"><td class="sig"><code class="rs">fn set_lines(&amp;self, lines: Vec&lt;String&gt;) -&gt; Result&lt;()&gt;</code><code class="java">void setLines(List&lt;String&gt; lines)</code></td><td>Changes its text.</td></tr>
-<tr id="label-move-to"><td class="sig"><code class="rs">fn move_to(&amp;self, place: <a href="api-types.html#place">Place</a>) -&gt; Result&lt;()&gt;</code><code class="java">void moveTo(<a href="api-types.html#place">Place</a> place)</code></td><td>Moves it.</td></tr>
-<tr id="label-set-reach"><td class="sig"><code class="rs">fn set_reach(&amp;self, blocks: f64) -&gt; Result&lt;()&gt;</code><code class="java">void setReach(double blocks)</code></td><td>How far off it can be read, in blocks (8 to 48, 16 until set; it fades out over 4 blocks beyond).</td></tr>
-<tr id="label-remove"><td class="sig"><code class="rs">fn remove(&amp;self) -&gt; Result&lt;()&gt;</code><code class="java">void remove()</code></td><td>Takes it away.</td></tr>
-</table>
+<p class="kind">A handle to something in the game. Once that thing is gone, its calls fail with <code>Gone</code>.</p>
+<div class="table"><table class="ref"><tr><th>Method</th><th>Description</th></tr>
+<tr id="label-set-lines" data-name="Label.set_lines"><td class="sig"><code class="rs">fn set_lines(&amp;self, lines: Vec&lt;String&gt;) -&gt; Result&lt;()&gt;</code><code class="java">void setLines(List&lt;String&gt; lines)</code></td><td>Changes its text.</td></tr>
+<tr id="label-move-to" data-name="Label.move_to"><td class="sig"><code class="rs">fn move_to(&amp;self, place: <a href="api-types.html#place">Place</a>) -&gt; Result&lt;()&gt;</code><code class="java">void moveTo(<a href="api-types.html#place">Place</a> place)</code></td><td>Moves it.</td></tr>
+<tr id="label-set-reach" data-name="Label.set_reach"><td class="sig"><code class="rs">fn set_reach(&amp;self, blocks: f64) -&gt; Result&lt;()&gt;</code><code class="java">void setReach(double blocks)</code></td><td>How far off it can be read, in blocks (8 to 48, 16 until set; it fades out over 4 blocks beyond).</td></tr>
+<tr id="label-remove" data-name="Label.remove"><td class="sig"><code class="rs">fn remove(&amp;self) -&gt; Result&lt;()&gt;</code><code class="java">void remove()</code></td><td>Takes it away.</td></tr>
+</table></div>
 <h2 id="banner">Banner</h2>
-<p class="kind">Plain data, copied: fields in both directions.</p>
 <p>A large title and a smaller line, shown for a few seconds.</p>
-<table class="ref"><tr><th>Field</th><th>Description</th></tr>
+<p class="kind">Plain data, copied between the server and the plugin.</p>
+<div class="table"><table class="ref"><tr><th>Field</th><th>Description</th></tr>
 <tr><td class="sig"><code class="rs">title: String</code><code class="java">String title()</code></td><td>The large line (at most 32 letters).</td></tr>
 <tr><td class="sig"><code class="rs">subtitle: String</code><code class="java">String subtitle()</code></td><td>The smaller line under it (at most 48 letters).</td></tr>
 <tr><td class="sig"><code class="rs">colour: <a href="api-types.html#colour">Colour</a></code><code class="java"><a href="api-types.html#colour">Colour</a> colour()</code></td><td>The title&#x27;s colour.</td></tr>
 <tr><td class="sig"><code class="rs">seconds: f64</code><code class="java">double seconds()</code></td><td>How long it shows, 1 to 10.</td></tr>
-</table>
+</table></div>
 <h2 id="sound">Sound</h2>
-<p class="kind">Plain data, copied: fields in both directions.</p>
 <p>One of the game&#x27;s sounds, by name, with a volume and a pitch.</p>
-<table class="ref"><tr><th>Field</th><th>Description</th></tr>
+<p class="kind">Plain data, copied between the server and the plugin.</p>
+<div class="table"><table class="ref"><tr><th>Field</th><th>Description</th></tr>
 <tr><td class="sig"><code class="rs">name: String</code><code class="java">String name()</code></td><td>The sound&#x27;s name; the list is in the server&#x27;s <code>sounds</code> command.</td></tr>
 <tr><td class="sig"><code class="rs">volume: f64</code><code class="java">double volume()</code></td><td>0 to 1.</td></tr>
 <tr><td class="sig"><code class="rs">pitch: f64</code><code class="java">double pitch()</code></td><td>0.5 to 2; 1 as recorded.</td></tr>
-</table>
+</table></div>
 </main>
 <div class="pager"><a class="prev" href="api-professions.html">← Professions</a><a class="next" href="api-menu.html">Menu →</a></div>
 <footer>VoxelMon is made by K-Gaming Network. <a href="https://github.com/Karagra/voxelmon-server/releases">Downloads</a> · <a href="https://karagra.github.io/voxelmon-legal/">Privacy policy</a> · <a href="https://karagra.github.io/voxelmon-legal/terms-of-service.html">Terms of service</a></footer>
 </div>
-<script src="search.js?v=9fb854e4f3"></script>
+<script src="search.js?v=c3c60235a5"></script>
 </body>
 </html>

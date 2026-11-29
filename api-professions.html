@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Professions · VoxelMon Server</title>
-<link rel="stylesheet" href="style.css?v=9fb854e4f3">
+<link rel="stylesheet" href="style.css?v=c3c60235a5">
 <script>try{document.documentElement.dataset.lang=localStorage.getItem("voxelmon-lang")||"rs"}catch(e){document.documentElement.dataset.lang="rs"}</script>
 </head>
 <body>
@@ -12,7 +12,7 @@
 <nav aria-label="Site">
 <a class="brand" href="index.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 21 7.5 12 12.5 3 7.5Z" fill="#7ea6f5"/><path d="M3 7.5 12 12.5V22L3 17Z" fill="#1d3f8f"/><path d="M21 7.5 12 12.5V22L21 17Z" fill="#2d5fcf"/></svg>VoxelMon Server</a>
 <div class="search"><input type="search" id="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><div id="results"></div></div>
-<p class="caption">Getting started</p>
+<p class="caption">Running a server</p>
 <ul>
 <li><a href="index.html">Overview</a></li>
 <li><a href="install.html">Installing and running</a></li>
@@ -23,7 +23,7 @@
 </ul>
 <p class="caption">Plugins and packs</p>
 <ul>
-<li><a href="plugins.html">Introduction</a></li>
+<li><a href="plugins.html">Overview</a></li>
 <li><a href="api-basics.html">Writing a plugin</a></li>
 <li><a href="content-packs.html">Content packs</a></li>
 </ul>
@@ -42,6 +42,7 @@
 <li><a href="api-equipment.html">Equipment</a></li>
 <li class="current"><a href="api-professions.html" aria-current="page">Professions</a>
 <ul>
+<li><a href="#methods">Methods</a></li>
 <li><a href="#profession">Profession</a></li>
 <li><a href="#events">Events</a></li>
 </ul>
@@ -68,18 +69,19 @@
 <header><label class="menu-button" for="menu" aria-label="Menu">☰</label><div class="crumbs"><a href="index.html">Docs</a> » API reference » Professions</div></header>
 <main>
 <h1>Professions</h1>
-<div class="note ok"><strong>Available.</strong> Every call here works on servers today.</div>
-<p class="kind">Handle: stands for something in the game; its calls fail with <code>Gone</code> once it is gone.</p>
-<p>A player&#x27;s twelve professions: experience and levels.</p>
-<table class="ref"><tr><th>Method</th><th>Description</th></tr>
-<tr id="professions-level"><td class="sig"><code class="rs">fn level(&amp;self, profession: <a href="api-professions.html#profession">Profession</a>) -&gt; Result&lt;i64&gt;</code><code class="java">long level(<a href="api-professions.html#profession">Profession</a> profession)</code></td><td>Their level in it.</td></tr>
-<tr id="professions-experience"><td class="sig"><code class="rs">fn experience(&amp;self, profession: <a href="api-professions.html#profession">Profession</a>) -&gt; Result&lt;i64&gt;</code><code class="java">long experience(<a href="api-professions.html#profession">Profession</a> profession)</code></td><td>Their experience in it.</td></tr>
-<tr id="professions-add-experience"><td class="sig"><code class="rs">fn add_experience(&amp;self, profession: <a href="api-professions.html#profession">Profession</a>, amount: i64) -&gt; Result&lt;()&gt;</code><code class="java">void addExperience(<a href="api-professions.html#profession">Profession</a> profession, long amount)</code> <span class="need" title="Needs player_data in the manifest">player_data</span></td><td>Gives experience (it may level them up).</td></tr>
-</table>
+
+<p class="lead">A player&#x27;s twelve professions: experience and levels.</p>
+<p class="kind">A handle to something in the game. Once that thing is gone, its calls fail with <code>Gone</code>. You get one from <code>player.professions()</code>.</p>
+<h2 id="methods">Methods</h2>
+<div class="table"><table class="ref"><tr><th>Method</th><th>Description</th></tr>
+<tr id="professions-level" data-name="Professions.level"><td class="sig"><code class="rs">fn level(&amp;self, profession: <a href="api-professions.html#profession">Profession</a>) -&gt; Result&lt;i64&gt;</code><code class="java">long level(<a href="api-professions.html#profession">Profession</a> profession)</code></td><td>Their level in it.</td></tr>
+<tr id="professions-experience" data-name="Professions.experience"><td class="sig"><code class="rs">fn experience(&amp;self, profession: <a href="api-professions.html#profession">Profession</a>) -&gt; Result&lt;i64&gt;</code><code class="java">long experience(<a href="api-professions.html#profession">Profession</a> profession)</code></td><td>Their experience in it.</td></tr>
+<tr id="professions-add-experience" data-name="Professions.add_experience"><td class="sig"><code class="rs">fn add_experience(&amp;self, profession: <a href="api-professions.html#profession">Profession</a>, amount: i64) -&gt; Result&lt;()&gt;</code><code class="java">void addExperience(<a href="api-professions.html#profession">Profession</a> profession, long amount)</code> <span class="need" title="Needs player_data in the manifest">player_data</span></td><td>Gives experience (it may level them up).</td></tr>
+</table></div>
 <h2 id="profession">Profession</h2>
-<p class="kind">One of a fixed set of values.</p>
 <p>One of the twelve professions.</p>
-<table class="ref"><tr><th>Value</th><th>Meaning</th></tr>
+<p class="kind">One of a fixed set of values.</p>
+<div class="table"><table class="ref"><tr><th>Value</th><th>Meaning</th></tr>
 <tr><td class="sig"><code class="rs"><a href="api-professions.html#profession">Profession</a>::Mining</code><code class="java"><a href="api-professions.html#profession">Profession</a>.MINING</code></td><td>Mining.</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-professions.html#profession">Profession</a>::Woodcutting</code><code class="java"><a href="api-professions.html#profession">Profession</a>.WOODCUTTING</code></td><td>Woodcutting.</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-professions.html#profession">Profession</a>::Farming</code><code class="java"><a href="api-professions.html#profession">Profession</a>.FARMING</code></td><td>Farming.</td></tr>
@@ -92,12 +94,12 @@
 <tr><td class="sig"><code class="rs"><a href="api-professions.html#profession">Profession</a>::Alchemy</code><code class="java"><a href="api-professions.html#profession">Profession</a>.ALCHEMY</code></td><td>The cauldron.</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-professions.html#profession">Profession</a>::Ranching</code><code class="java"><a href="api-professions.html#profession">Profession</a>.RANCHING</code></td><td>Ranching.</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-professions.html#profession">Profession</a>::Taming</code><code class="java"><a href="api-professions.html#profession">Profession</a>.TAMING</code></td><td>Catching Voxelmon.</td></tr>
-</table>
+</table></div>
 <h2 id="events">Events</h2><p>Related <a href="api-events.html">events</a>: <a href="api-events.html#professionlevelledup"><code>ProfessionLevelledUp</code></a>.</p>
 </main>
 <div class="pager"><a class="prev" href="api-equipment.html">← Equipment</a><a class="next" href="api-messages.html">Messages →</a></div>
 <footer>VoxelMon is made by K-Gaming Network. <a href="https://github.com/Karagra/voxelmon-server/releases">Downloads</a> · <a href="https://karagra.github.io/voxelmon-legal/">Privacy policy</a> · <a href="https://karagra.github.io/voxelmon-legal/terms-of-service.html">Terms of service</a></footer>
 </div>
-<script src="search.js?v=9fb854e4f3"></script>
+<script src="search.js?v=c3c60235a5"></script>
 </body>
 </html>

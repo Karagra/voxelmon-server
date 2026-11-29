@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plugins and content packs · VoxelMon Server</title>
-<link rel="stylesheet" href="style.css?v=9fb854e4f3">
+<link rel="stylesheet" href="style.css?v=c3c60235a5">
 <script>try{document.documentElement.dataset.lang=localStorage.getItem("voxelmon-lang")||"rs"}catch(e){document.documentElement.dataset.lang="rs"}</script>
 </head>
 <body>
@@ -12,7 +12,7 @@
 <nav aria-label="Site">
 <a class="brand" href="index.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 21 7.5 12 12.5 3 7.5Z" fill="#7ea6f5"/><path d="M3 7.5 12 12.5V22L3 17Z" fill="#1d3f8f"/><path d="M21 7.5 12 12.5V22L21 17Z" fill="#2d5fcf"/></svg>VoxelMon Server</a>
 <div class="search"><input type="search" id="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><div id="results"></div></div>
-<p class="caption">Getting started</p>
+<p class="caption">Running a server</p>
 <ul>
 <li><a href="index.html">Overview</a></li>
 <li><a href="install.html">Installing and running</a></li>
@@ -23,9 +23,9 @@
 </ul>
 <p class="caption">Plugins and packs</p>
 <ul>
-<li class="current"><a href="plugins.html" aria-current="page">Introduction</a>
+<li class="current"><a href="plugins.html" aria-current="page">Overview</a>
 <ul>
-<li><a href="#three-kinds">Three kinds</a></li>
+<li><a href="#which-to-use">Which to use</a></li>
 <li><a href="#one-api-for-both-languages">One API for both languages</a></li>
 <li><a href="#no-text-chat">No text chat</a></li>
 <li><a href="#safety">Safety</a></li>
@@ -70,47 +70,47 @@
 <header><label class="menu-button" for="menu" aria-label="Menu">☰</label><div class="crumbs"><a href="index.html">Docs</a> » Plugins and packs » Plugins and content packs</div></header>
 <main>
 <h1>Plugins and content packs</h1>
-<p class="lead">Ways for server owners and creators to add to VoxelMon worlds.</p>
+<p class="lead">A server can be changed in two ways: plugins, which are code that runs on the server, and content packs, which are data.</p>
 
-<div class="note"><strong>Built.</strong> Rust and Java plugins run on the server and every call and event of the API is carried out. Notices, banners, menus and floating labels reach players' headsets. Content packs add loot, wild spawns, models, objects, species, moves, items, recipes and shop goods; packs that add sounds, new blocks or world generation are still to come. Names may change until the first plugin release.</div>
+<div class="note">Names in the API may still change before the server's first release. Packs cannot add sounds, new blocks or world generation yet.</div>
 
-<h2 id="three-kinds">Three kinds</h2>
-<table>
+<h2 id="which-to-use">Which to use</h2>
+<div class="table"><table>
 <tr><th>Kind</th><th>What it adds</th><th>Written in</th></tr>
-<tr><td><strong>Content packs</strong></td><td>More loot and where creatures appear; models, objects, species, moves, items, recipes and shop goods of their own. Data only, no code.</td><td>Data files</td></tr>
-<tr><td><strong>Rust plugins</strong></td><td>Server behaviour: events, rules, menus, minigames, permissions. Run sandboxed: a plugin can touch only what the server hands it.</td><td>Rust, compiled to WebAssembly</td></tr>
-<tr><td><strong>Java plugins</strong></td><td>The same, for authors who know Java. Run with the server's full trust, as plugins do on other block-game servers. Java (25 or newer) is started only on a server that has a Java plugin.</td><td>Java 25+ (<code>.jar</code>)</td></tr>
-</table>
-<p>Plugins run on the server only. Headsets never run plugin code; they receive what plugins change in the world, the menus and messages plugins show, and the data of content packs.</p>
+<tr><td><strong>Content packs</strong></td><td>Loot and wild spawns, and new models, objects, species, moves, items, recipes and shop goods. Data only, no code.</td><td>Data files</td></tr>
+<tr><td><strong>Rust plugins</strong></td><td>Server behaviour: events, rules, menus, minigames, permissions. They run in a sandbox, so a plugin can touch only what the server hands it.</td><td>Rust, compiled to WebAssembly</td></tr>
+<tr><td><strong>Java plugins</strong></td><td>The same, for authors who know Java. They run with the server's full trust, as plugins do on other block-game servers. The server starts Java (25 or newer) only if it has a Java plugin.</td><td>Java 25+ (<code>.jar</code>)</td></tr>
+</table></div>
+<p>Plugins run on the server only. Headsets never run plugin code. They are sent what plugins change in the world, the menus and messages plugins show, and the data of content packs, so players install nothing.</p>
 
 <h2 id="one-api-for-both-languages">One API for both languages</h2>
-<p>Rust and Java plugins use the same API, generated from one definition: the same events, the same calls and the same documentation. Where to look:</p>
-<table>
+<p>Rust and Java plugins use the same API, generated from one definition, so the events, calls and documentation match. Where to look:</p>
+<div class="table"><table>
 <tr><th>Page</th><th>What it covers</th></tr>
 <tr><td><a href="api-basics.html">Writing a plugin</a></td><td>Your first plugin in Rust or Java, its manifest and needs, starting and stopping</td></tr>
-<tr><td><a href="api.html">API reference</a></td><td>Every type, with its properties and methods</td></tr>
+<tr><td><a href="api.html">API reference</a></td><td>Every type and its methods</td></tr>
 <tr><td><a href="api-events.html">Events</a></td><td>Everything a plugin can react to, and what it can stop</td></tr>
 <tr><td><a href="api-player.html">Player</a></td><td>A player in the world: body, bag, gear, coins, progress, team</td></tr>
 <tr><td><a href="api-menu.html">Menu</a> and <a href="api-messages.html">Messages</a></td><td>Talking to players: menus with tabs, notices, banners, sounds</td></tr>
 <tr><td><a href="api-world.html">World</a></td><td>Blocks, placed objects, loose items, time, weather, towns and dungeons</td></tr>
 <tr><td><a href="api-creature.html">Creature</a></td><td>Voxelmon: wild ones, players' teams, species, moves and battles</td></tr>
 <tr><td><a href="content-packs.html">Content packs</a></td><td>The data a pack can add</td></tr>
-</table>
+</table></div>
 
 <h2 id="no-text-chat">No text chat</h2>
 <p>VoxelMon is played in VR with no keyboard and no text chat. Plugins reach players through <a href="api-messages.html">notices, banners and menus</a>, and players act through menus and what they do in the world. Console commands are for the server's owner.</p>
 
 <h2 id="safety">Safety</h2>
 <ul>
-<li>A server owner approves each plugin by its exact file; a changed file needs approving again. Nothing updates itself.</li>
-<li>Each plugin's manifest says what it needs (saving files, reaching the internet); Rust plugins get nothing else.</li>
+<li>The server's owner approves each plugin and pack by its exact files. A changed file has to be approved again, and nothing updates itself.</li>
+<li>Each plugin's manifest lists what it needs, such as saving files or reaching the internet. A Rust plugin gets nothing else.</li>
 <li>Content packs have hard size limits, and the headset checks every file before using it.</li>
-<li>Run the server under its own user or in <a href="docker.html">Docker</a>, so a plugin with full trust can reach only the server's own folder.</li>
+<li>A Java plugin can do anything the server's user can. Run the server under its own user or in <a href="docker.html">Docker</a>, so that is only the server's own folder.</li>
 </ul>
 </main>
 <div class="pager"><a class="prev" href="docker.html">← Docker</a><a class="next" href="api-basics.html">Writing a plugin →</a></div>
 <footer>VoxelMon is made by K-Gaming Network. <a href="https://github.com/Karagra/voxelmon-server/releases">Downloads</a> · <a href="https://karagra.github.io/voxelmon-legal/">Privacy policy</a> · <a href="https://karagra.github.io/voxelmon-legal/terms-of-service.html">Terms of service</a></footer>
 </div>
-<script src="search.js?v=9fb854e4f3"></script>
+<script src="search.js?v=c3c60235a5"></script>
 </body>
 </html>

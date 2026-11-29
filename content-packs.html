@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Content packs · VoxelMon Server</title>
-<link rel="stylesheet" href="style.css?v=9fb854e4f3">
+<link rel="stylesheet" href="style.css?v=c3c60235a5">
 <script>try{document.documentElement.dataset.lang=localStorage.getItem("voxelmon-lang")||"rs"}catch(e){document.documentElement.dataset.lang="rs"}</script>
 </head>
 <body>
@@ -12,7 +12,7 @@
 <nav aria-label="Site">
 <a class="brand" href="index.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 21 7.5 12 12.5 3 7.5Z" fill="#7ea6f5"/><path d="M3 7.5 12 12.5V22L3 17Z" fill="#1d3f8f"/><path d="M21 7.5 12 12.5V22L21 17Z" fill="#2d5fcf"/></svg>VoxelMon Server</a>
 <div class="search"><input type="search" id="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><div id="results"></div></div>
-<p class="caption">Getting started</p>
+<p class="caption">Running a server</p>
 <ul>
 <li><a href="index.html">Overview</a></li>
 <li><a href="install.html">Installing and running</a></li>
@@ -23,7 +23,7 @@
 </ul>
 <p class="caption">Plugins and packs</p>
 <ul>
-<li><a href="plugins.html">Introduction</a></li>
+<li><a href="plugins.html">Overview</a></li>
 <li><a href="api-basics.html">Writing a plugin</a></li>
 <li class="current"><a href="content-packs.html" aria-current="page">Content packs</a>
 <ul>
@@ -38,7 +38,7 @@
 <li><a href="#recipes">Recipes</a></li>
 <li><a href="#shops">Shops</a></li>
 <li><a href="#with-plugins">With plugins</a></li>
-<li><a href="#not-yet">Not yet</a></li>
+<li><a href="#what-packs-cannot-do-yet">What packs cannot do yet</a></li>
 </ul>
 </li>
 </ul>
@@ -78,11 +78,20 @@
 <header><label class="menu-button" for="menu" aria-label="Menu">☰</label><div class="crumbs"><a href="index.html">Docs</a> » Plugins and packs » Content packs</div></header>
 <main>
 <h1>Content packs</h1>
-<p class="lead">Changes to a server's world made of data alone: no code. A pack adds to the game's loot and to where its Voxelmon appear, brings its own models (furniture, props and statues every player sees, streamed to their headsets as they come near), its own Voxelmon species and battle moves, its own items, the recipes that make them at the game's stations, and goods for the towns' shops.</p>
-<div class="note"><strong>Built: loot, spawns, models, objects, species, moves, items, recipes and shop goods.</strong> Not yet: sounds and music, item behaviours of a pack's own, code run on headsets, world generation (see the end of this page).</div>
+<p class="lead">A content pack changes a server's world with data files and no code. Players install nothing: the server sends their headsets what a pack adds as they need it.</p>
 
 <h2 id="what-a-pack-is">What a pack is</h2>
-<p>A pack is a folder in the server's <code>packs/</code> folder. It holds a <code>pack.toml</code> and its rule files:</p>
+<p>A pack is a folder in the server's <code>packs/</code> folder. It holds a <code>pack.toml</code> and any of these folders:</p>
+<div class="table"><table>
+<tr><th>Folder</th><th>What it adds</th></tr>
+<tr><td><code>loot/</code></td><td><a href="#loot">Loot</a>: more items in chests, drops, battles and fishing</td></tr>
+<tr><td><code>spawns/</code></td><td><a href="#spawns">Spawns</a>: which wild Voxelmon appear where</td></tr>
+<tr><td><code>models/</code></td><td><a href="#models">Models</a>: Blockbench files that the rest of the pack is drawn with</td></tr>
+<tr><td><code>objects/</code></td><td><a href="#objects">Objects</a>: furniture, props and statues placed in the world</td></tr>
+<tr><td><code>species/</code>, <code>moves/</code></td><td><a href="#species">Species</a> and <a href="#moves">moves</a>: new Voxelmon and what they do in battle</td></tr>
+<tr><td><code>items/</code>, <code>recipes/</code>, <code>shops/</code></td><td><a href="#items">Items</a>, the <a href="#recipes">recipes</a> that make them and the <a href="#shops">shops</a> that sell them</td></tr>
+</table></div>
+<p>A pack with something in every folder looks like this:</p>
 <pre><code>packs/
   approved.toml              # written by `pack approve`
   more-iron/
@@ -100,12 +109,13 @@
 id = "more-iron"             # letters, digits, - and _
 name = "More iron"
 version = "1.0.0"</code></pre>
-<p>Packs run nothing: the server reads them and checks every name. Even so, a pack is used only once the owner approves it, as plugins are:</p>
+<p>A pack runs nothing. The server reads it and checks every name in it. Even so, the server uses a pack only once its owner approves it, as with plugins:</p>
 <pre><code>&gt; packs
   more-iron 1.0.0 (More iron)  waiting: `pack approve ID`
 &gt; pack approve more-iron
 Pack more-iron approved and in use.</code></pre>
-<p>The approval is for the pack's files as they are: change any file and the pack waits to be approved again. A pack may hold 32 MB at most.</p>
+<p>The approval is for the pack's files as they are. Change any file and the pack waits to be approved again. A pack may hold 32 MB at most.</p>
+<p>The download has three example packs in <code>sdk/examples/packs/</code>: <code>furniture</code> (a chair with a seat, a lamp that lights, a chest whose lid opens), <code>creatures</code> (a species with two moves and a spawn rule) and <code>gems</code> (items, recipes and a shop rule).</p>
 
 <h2 id="loot">Loot</h2>
 <p>Each table in a <code>loot/*.toml</code> file is one rule: whenever loot of its kind is rolled, there is <code>chance</code> percent that it also holds the item, <code>least</code> to <code>most</code> of it.</p>
@@ -116,13 +126,13 @@ item = "IRON INGOT"
 least = 1
 most = 3
 chance = 25</code></pre>
-<table>
+<div class="table"><table>
 <tr><th>Key</th><th>What it is</th></tr>
 <tr><td><code>source</code></td><td><code>chest</code> (towns and the wild), <code>dungeon_chest</code>, <code>supply_cache</code>, <code>creature</code> (a beaten Voxelmon), <code>battle</code> (a won battle), <code>fishing</code> or <code>other</code></td></tr>
 <tr><td><code>item</code></td><td>An item's name as the game shows it, in any case</td></tr>
 <tr><td><code>least</code>, <code>most</code></td><td>How many, 1 up to the item's stack limit</td></tr>
 <tr><td><code>chance</code></td><td>Percent, 1 to 100</td></tr>
-</table>
+</table></div>
 
 <h2 id="spawns">Spawns</h2>
 <p>Each table in a <code>spawns/*.toml</code> file is one rule: of the wild Voxelmon appearing in its biomes at its time of day, <code>chance</code> percent are its species instead, at a level from <code>least_level</code> to <code>most_level</code>. The first rule that matches and wins its roll is taken.</p>
@@ -134,31 +144,34 @@ least_level = 5
 most_level = 12
 time = "night"
 chance = 10</code></pre>
-<table>
+<div class="table"><table>
 <tr><th>Key</th><th>What it is</th></tr>
 <tr><td><code>species</code></td><td>A species' name, in any case, or a pack's species by its key (<code>pack:table</code>)</td></tr>
 <tr><td><code>biomes</code></td><td>Biome names as a plugin's <code>World.biome</code> gives them; leave it out for anywhere</td></tr>
 <tr><td><code>least_level</code>, <code>most_level</code></td><td>Its level, 1 to 100</td></tr>
 <tr><td><code>time</code></td><td><code>day</code>, <code>night</code> or <code>any</code></td></tr>
 <tr><td><code>chance</code></td><td>Percent of the matching spawns, 1 to 100</td></tr>
-</table>
+</table></div>
 <p>A pack's spawns are wild spawns only: dungeons, dens, hives, fishing and guardians keep their own. A wild Voxelmon of any species can appear where a rule sends it, swimmers too, so keep sea species to sea biomes.</p>
 
 <h2 id="models">Models</h2>
-<p>Every Blockbench file in a pack's <code>models/</code> folder is a model, named <code>pack:file</code> (<code>more-iron:throne</code> for <code>models/throne.bbmodel</code>): cubes painted on the file's own textures, its groups as bones and its animations as clips (<code>idle</code>, <code>walk</code>, <code>run</code>, <code>sit</code>, <code>attack</code> and three of its own). The server converts them as it starts and sends each to a player's headset the first time something made from it comes near them, checked and kept by its SHA-256, so nothing is installed. A model is at most 512 cubes, 32 groups and 8 clips.</p>
+<p>Every <a href="https://www.blockbench.net/">Blockbench</a> file in a pack's <code>models/</code> folder is a model, named <code>pack:file</code> (<code>more-iron:throne</code> for <code>models/throne.bbmodel</code>). The game uses its cubes with the file's own textures, its groups as bones, and its animations as clips: <code>idle</code>, <code>walk</code>, <code>run</code>, <code>sit</code>, <code>attack</code> and up to three more of your own.</p>
+<p>The server converts models as it starts. It sends each one to a headset the first time something made from it comes near that player, and the headset checks it and keeps it by its SHA-256. A model can have 512 cubes, 32 groups and 8 clips.</p>
 <p>A group or cube named with a <code>#</code> marks a place for the game and is not drawn:</p>
-<table>
+<div class="table"><table>
 <tr><th>Name</th><th>What it marks</th></tr>
 <tr><td><code>#seat</code></td><td>Where a player sits: a cube's top face's middle, or a group's pivot</td></tr>
 <tr><td><code>#collision</code></td><td>A box players and creatures meet (up to 8: <code>#collision_back</code>, <code>#collision2</code>...); with none, the whole model is one box</td></tr>
 <tr><td><code>#grip</code></td><td>Where a hand closes on a held item (a tool, a weapon, a bow, a shield): the middle of the cube, the haft running along its longest side toward the <code>#head</code> (or toward the far end of the model), so a model authored lying along X or Z is held as one standing up its Y. A group's pivot and its own up (+Y) mark it too. A bow's must run up the model's Y (its string does)</td></tr>
 <tr><td><code>#head</code></td><td>A tool's or weapon's working end (an axe's head, a sword's blade): what a swing strikes with, as the game's own tools strike with theirs. With none, the half of the item past the middle of its grip along the haft</td></tr>
 <tr><td><code>#string</code></td><td>A bow's string, the line the arrow is drawn back along</td></tr>
-</table>
-<p>Held, lying on the ground, placed, or a Voxelmon pointed at, a model is outlined as the game's own are: along its own edges, in its own colours, found on the headset from its cubes and its texture's clear texels as it arrives.</p>
+</table></div>
+<p>A pack's model gets the same hover outline as the game's own, along its own edges and in its own colours, whether it is held, lying on the ground, placed, or a Voxelmon being pointed at.</p>
 
 <h2 id="objects">Objects</h2>
-<p>An object is something placed in the world made from a model: furniture, a prop, a statue, a body. It stands on the cells its model fills (its size rounded up to whole blocks, at most 16 a side), turned to a quarter turn, its model's front (Blockbench's north, -Z) toward where it faces. Players meet its collision boxes, sit on its seat, open it if it stores, and break it if it may be broken (once emptied, as a chest); a broken one is gone, as no item drops for it. Objects are saved with the world by their model's name: if a pack is taken away, its objects stay, as small grey cubes nobody can break, and come back as they were when it returns.</p>
+<p>An object is a model placed in the world: furniture, a prop or a statue. It takes up the blocks its model fills (its size rounded up to whole blocks, at most 16 a side) and is turned in quarter turns, with the model's front (Blockbench's north, -Z) the way it faces.</p>
+<p>Players bump into its collision boxes, sit on its seat, open it if it has storage, and break it if it is breakable (once it is empty, like a chest). An object placed by a plugin or from the console drops nothing when broken.</p>
+<p>Objects are saved with the world by their model's name. If a pack is taken away, its objects stay as small grey cubes nobody can break, and come back as they were when the pack returns.</p>
 <p>Each table in an <code>objects/*.toml</code> file says how objects of one model are made. A model with no table can still be placed, with the defaults.</p>
 <pre><code># objects/furniture.toml
 [throne]
@@ -168,7 +181,7 @@ seat = true
 storage = 0
 breakable = true
 light = 0</code></pre>
-<table>
+<div class="table"><table>
 <tr><th>Key</th><th>What it is</th></tr>
 <tr><td><code>model</code></td><td>Its model: a file of this pack's <code>models/</code> without <code>.bbmodel</code>, or another pack's as <code>pack:file</code></td></tr>
 <tr><td><code>name</code></td><td>What it is called, at most 32 letters (optional)</td></tr>
@@ -176,14 +189,15 @@ light = 0</code></pre>
 <tr><td><code>storage</code></td><td>Slots it stores in, 0 to 24 (default 0). A click opens it; its model's <code>open</code> clip plays while it stands open</td></tr>
 <tr><td><code>breakable</code></td><td>Whether players may break it (default <code>true</code>)</td></tr>
 <tr><td><code>light</code></td><td>The light it gives, 0 to 15 (default 0; a torch is 14)</td></tr>
-</table>
-<p>Players place objects from items a pack makes for them (an <a href="#items">item</a> of behaviour <code>object</code>, made at a station by its <a href="#recipes">recipe</a>); broken, such an object drops its item again. Plugins place them too (<a href="api-world.html">World.place_model</a>, <a href="api-placedobject.html">PlacedObject.play</a> for an animation, <a href="api-model.html">Model</a>) and so may the owner, at the console:</p>
+</table></div>
+<p>Players place objects from items. Give the pack an <a href="#items">item</a> with the behaviour <code>object</code> and a <a href="#recipes">recipe</a> to make it, and an object placed from that item drops the item again when broken. Plugins place objects too (<a href="api-world.html">World.place_model</a>, <a href="api-placedobject.html">PlacedObject.play</a> for an animation, <a href="api-model.html">Model</a>), and so can the owner at the console:</p>
 <pre><code>&gt; place more-iron:throne 12 64 -3 90
 Placed more-iron:throne (object 41).</code></pre>
-<p>An example pack (a chair with a seat, a lamp that lights, a chest of twelve slots whose lid opens; the chair also a CAMP CHAIR item struck at the workbench) is in the game's source as <code>plugins-examples/packs/furniture</code>; the example plugin Spawn Guard places its chair and lamp beside spawn.</p>
+<p>The <code>furniture</code> example pack has a chair with a seat, a lamp that lights and a chest of twelve slots whose lid opens. Its chair is also a CAMP CHAIR item made at the workbench, and the example plugin Spawn Guard places its chair and lamp beside spawn.</p>
 
 <h2 id="species">Species</h2>
-<p>Each table in a <code>species/*.toml</code> file is a Voxelmon species of the server's own, keyed <code>pack:table</code> (<code>creatures:glimmerkit</code>). Players catch it, train it, battle with it and see it on the watch and in battles as any other: the server sends every player's headset the species (and its model, as it is first needed) as they join, so nothing is installed. Each player keeps the Voxelmon they own in their file on the server, by the species' key: if its pack is taken away, they keep it (stored, as a plain placeholder nobody can send out) and it is itself again when the pack returns.</p>
+<p>Each table in a <code>species/*.toml</code> file is a new Voxelmon species, keyed <code>pack:table</code> (<code>creatures:glimmerkit</code>). Players catch it, train it and battle with it like any other. The server sends each headset the species as the player joins, and its model the first time it is needed.</p>
+<p>A player's Voxelmon are saved on the server by their species' key. If a pack is taken away, players keep its Voxelmon as plain placeholders that cannot be sent out, and they are themselves again when the pack returns.</p>
 <pre><code># species/glimmer.toml
 [glimmerkit]
 name = "GLIMMERKIT"
@@ -205,7 +219,7 @@ moves = ["1 TACKLE", "1 spark_nip", "6 static_veil", "12 BITE"]
 loot = ["STRING"]
 cry = "LUNAPUP"
 cry_pitch = 130</code></pre>
-<table>
+<div class="table"><table>
 <tr><th>Key</th><th>What it is</th></tr>
 <tr><td><code>name</code></td><td>Its name, the game's way: capitals, at most 16 letters, digits, spaces, <code>-</code>, <code>'</code> and <code>.</code>; never one of the game's own species' names. Make it your own: names of another game's creatures are not allowed on the stores</td></tr>
 <tr><td><code>model</code></td><td>Its model (a file of this pack's <code>models/</code>, or <code>pack:file</code>): animated, with at least an <code>idle</code> and a <code>walk</code> clip; <code>run</code>, <code>sit</code> and <code>attack</code> are shown where it has them. Its front faces Blockbench's north (-Z)</td></tr>
@@ -224,11 +238,11 @@ cry_pitch = 130</code></pre>
 <tr><td><code>evolves_into</code>, <code>evolves_at</code></td><td>The species it becomes (of this pack by its table, <code>pack:table</code>, or one of the game's by name) and at what level, 2 to 100</td></tr>
 <tr><td><code>loot</code></td><td>Up to two items it drops when beaten: the game's by name, a pack's by key (<code>gems:ruby</code>) or this pack's by its table; none for its essence's own. A pack's item it names must be there (approve its pack too), else the species is refused</td></tr>
 <tr><td><code>cry</code>, <code>cry_pitch</code></td><td>The game's species whose cry it calls with (default: the first of its essence) and that cry's pitch, 50 to 200 percent. No sound files travel</td></tr>
-</table>
-<p>Its picture on the watch and in battles is drawn on each headset from its model, from the front a little from above, in its idle pose. A server has at most 256 species of its own.</p>
+</table></div>
+<p>The portrait shown on the watch and in battles is drawn on each headset from the model, seen from the front and a little above, in its idle pose. A server can have 256 species of its own.</p>
 
 <h2 id="moves">Moves</h2>
-<p>Each table in a <code>moves/*.toml</code> file is a battle move of the server's own, keyed <code>pack:table</code>. Battles are worked out on the server; players' headsets show them.</p>
+<p>Each table in a <code>moves/*.toml</code> file is a new battle move, keyed <code>pack:table</code>. Battles are worked out on the server, and headsets only show them.</p>
 <pre><code># moves/glimmer.toml
 [spark_nip]
 name = "SPARK NIP"
@@ -249,7 +263,7 @@ learn_level = 5
 stat = "defense"
 stat_target = "self"
 stat_stages = 1</code></pre>
-<table>
+<div class="table"><table>
 <tr><th>Key</th><th>What it is</th></tr>
 <tr><td><code>name</code></td><td>Its name, as a species' (at most 16), never one of the game's own moves' or another of the server's</td></tr>
 <tr><td><code>description</code></td><td>Plain letters, at most 120</td></tr>
@@ -266,12 +280,13 @@ stat_stages = 1</code></pre>
 <tr><td><code>explode</code></td><td>An attack after which its user faints</td></tr>
 <tr><td><code>heal</code>, <code>cure</code></td><td>A recovery's percent of health, and whether it clears a condition</td></tr>
 <tr><td><code>vfx</code></td><td>How it looks: projectile, beam, strike, ground_burst, storm or aura; left out, a shot for an attack and an aura for anything else</td></tr>
-</table>
-<p>A server has at most 512 moves of its own. Plugins find them as any other (<a href="api-species.html">Move.named</a> by name or key, <a href="api-creature.html">Creature.teach</a>), and species (<a href="api-species.html">Species.named</a>, <a href="api-world.html">World.spawn_creature</a>, <a href="api-team.html">Team.add</a>). Their numbers are this server's for as long as it runs: keep them by key.</p>
-<p>An example pack (the GLIMMERKIT with its two moves and a spawn rule) is in the game's source as <code>plugins-examples/packs/creatures</code>.</p>
+</table></div>
+<p>A server can have 512 moves of its own. Plugins find a pack's moves like any other (<a href="api-species.html">Move.named</a> by name or key, <a href="api-creature.html">Creature.teach</a>), and its species too (<a href="api-species.html">Species.named</a>, <a href="api-world.html">World.spawn_creature</a>, <a href="api-team.html">Team.add</a>). The numbers a plugin sees for them last only while the server runs, so save them by key.</p>
+<p>The <code>creatures</code> example pack has the GLIMMERKIT above with its two moves and a spawn rule.</p>
 
 <h2 id="items">Items</h2>
-<p>Each table in an <code>items/*.toml</code> file is an item of the server's own, keyed <code>pack:table</code> (<code>gems:ruby_sword</code>). Players carry it in their bag, hold it, drop it, store it in chests, wear it and trade for it as any other: their headsets are sent the item with the server's content as they join and its model the first time they see it (in a hand, on the ground, in a bag, on the belt or a holster, in a shop), so nothing is installed. Each item behaves as one of the game's own kinds, by the game's own rules for that kind and its tier:</p>
+<p>Each table in an <code>items/*.toml</code> file is a new item, keyed <code>pack:table</code> (<code>gems:ruby_sword</code>). Players carry it, hold it, drop it, store it in chests, wear it and trade for it like any other item. Their headsets are sent the item as they join and its model the first time they see it.</p>
+<p>An item cannot do something new. It behaves as one of the game's own kinds (<code>behaviour</code>), by the game's rules for that kind and its tier:</p>
 <pre><code># items/gems.toml
 [ruby]
 name = "RUBY"
@@ -288,7 +303,7 @@ tier = 2
 damage = 9
 size = 1.0
 worth = 140</code></pre>
-<table>
+<div class="table"><table>
 <tr><th>Key</th><th>What it is</th></tr>
 <tr><td><code>name</code></td><td>Its name, as a species' (capitals, at most 16), never one of the game's own items' or another of the server's. Make it your own</td></tr>
 <tr><td><code>model</code></td><td>Its model (a file of this pack's <code>models/</code>, or <code>pack:file</code>). A held one (every tool, weapon, bow, rod and shield) marks its <code>#grip</code>; a bow its <code>#string</code>; a tool or weapon its <code>#head</code> (else the half of it past its grip strikes). Its <code>#collision</code> boxes are what lies on the ground and in a hand (else its whole box). A worn piece's model is stretched over its body part (below)</td></tr>
@@ -300,11 +315,24 @@ worth = 140</code></pre>
 <tr><td><code>stack</code></td><td>The most in one slot: a material up to 64 (the default), food and objects up to 16, everything else 1</td></tr>
 <tr><td><code>worth</code></td><td>Its worth in coins, what a shop asks where its rule names no price (0, the default: never sold but where a rule names a price)</td></tr>
 <tr><td><code>size</code></td><td>Its longest side in metres, 0.03 to 3; left out, its model's own (a block is a metre)</td></tr>
-</table>
-<p>Worn armour of a pack protects as the game's does and is drawn on the body, its model stretched over the body part as the game's own armour is fitted, its front (Blockbench's north, -Z, as an object's) the way the wearer faces: a <code>helmet</code> over the head, a <code>chestplate</code> over the torso, <code>leggings</code> one leg's piece from hip to knee drawn on each thigh, <code>boots</code> one foot's with its ankle drawn on each foot, each moving with its bone. Every other player sees it, and the wearer in a mirror; the wearer's own first-person body leaves off the helmet and the chestplate, which would stand at the eyes looking down. The player card on the pack door's equipment page and the watch shows the game's own armour only, not yet a pack's. A Voxelmon may hold a pack's item as it holds the game's. A server has at most 512 items of its own. Each player's bag, the world's chests, stations and the ground keep them by key: if a pack is taken away, its items stay where they were, as grey boxes nobody can use, and are themselves again when it returns. Plugins find them as any other (<a href="api-itemstack.html">ItemType.named</a> by name or key, <code>ItemType.key</code>, <code>ItemType.all</code>), put them in bags (<a href="api-bag.html">Bag.add</a>) and loot, and loot rules name them by key or name.</p>
+</table></div>
+<h3 id="armour">Armour</h3>
+<p>A pack's armour protects as the game's does and is drawn on the body. Its model is stretched over the body part, the way the game's own armour is fitted, with its front (Blockbench's north, -Z) the way the wearer faces:</p>
+<div class="table"><table>
+<tr><th>Behaviour</th><th>What the model is</th></tr>
+<tr><td><code>helmet</code></td><td>One piece over the head</td></tr>
+<tr><td><code>chestplate</code></td><td>One piece over the torso</td></tr>
+<tr><td><code>leggings</code></td><td>One leg's piece from hip to knee, drawn on each thigh</td></tr>
+<tr><td><code>boots</code></td><td>One foot's piece with its ankle, drawn on each foot</td></tr>
+</table></div>
+<p>Every other player sees it, and the wearer sees it in a mirror. The wearer's own first-person body leaves off the helmet and the chestplate, which would sit at the eyes when looking down. The player card on the equipment page and on the watch shows only the game's own armour so far.</p>
+<h3 id="keeping-and-finding-items">Keeping and finding items</h3>
+<p>A server can have 512 items of its own. Bags, chests, stations and the ground keep them by key. If a pack is taken away, its items stay where they were as grey boxes nobody can use, and are themselves again when the pack returns. A Voxelmon can hold a pack's item as it holds the game's.</p>
+<p>Plugins find a pack's items like any other (<a href="api-itemstack.html">ItemType.named</a> by name or key, <code>ItemType.key</code>, <code>ItemType.all</code>) and can put them in bags (<a href="api-bag.html">Bag.add</a>) and loot. Loot rules name them by key or name.</p>
 
 <h2 id="recipes">Recipes</h2>
-<p>Each table in a <code>recipes/*.toml</code> file is a recipe made at one of the game's stations, as players make the game's own there: laid out and struck (the workbench, anvil and fletching bench), fed to a forge's mouth, dropped into a cauldron or pot, set on a campfire's rim. Its items are this pack's by their tables, another pack's as <code>pack:item</code>, or the game's own by their names. The station's browser lists it after the game's own.</p>
+<p>Each table in a <code>recipes/*.toml</code> file is a recipe made at one of the game's stations, the same way players make the game's own there: laid out and struck at the workbench, anvil and fletching bench, fed into a forge, dropped into a cauldron or pot, or set on a campfire's rim. The station's recipe browser lists it after the game's own.</p>
+<p>A recipe names this pack's items by their tables, another pack's as <code>pack:item</code>, and the game's own by their names.</p>
 <pre><code># recipes/gems.toml
 [ruby_sword]
 at = "anvil"
@@ -319,7 +347,7 @@ output = "ruby"
 count = 2
 inputs = ["1 RESONANCE CRYSTAL"]
 seconds = 12</code></pre>
-<table>
+<div class="table"><table>
 <tr><th>Key</th><th>What it is</th></tr>
 <tr><td><code>at</code></td><td><code>workbench</code>, <code>anvil</code> (a heated one, by a forge), <code>fletching</code> (the fletching bench), <code>forge</code> (its mouth: one input, a log burnt as its fuel), <code>cauldron</code> (with its water, stirred), <code>campfire</code> (its rim: one input) or <code>pot</code> (a cooking pot over a campfire: one to three ingredients, stirred)</td></tr>
 <tr><td><code>output</code>, <code>count</code></td><td>What it makes and how many, 1 to 64 (default 1; a pot meal's servings, at most 8)</td></tr>
@@ -328,37 +356,43 @@ seconds = 12</code></pre>
 <tr><td><code>mirror</code></td><td>A shaped recipe also made mirrored (default false)</td></tr>
 <tr><td><code>seconds</code></td><td>How long the forge smelts it (default 10) or the rim cooks it (default 8)</td></tr>
 <tr><td><code>exp</code></td><td>The profession EXP a make pays, 0 to 500: Carpentry at the workbench and fletching bench, Blacksmithing at the anvil and forge, Alchemy at the cauldron, Cooking at the campfire and pot. Left out, what the game's comparable recipes there pay: 6 at the workbench, 24 at the anvil, 16 at the fletching bench, 6 at the forge, 12 at the cauldron, 4 on the rim, 12 in the pot</td></tr>
-</table>
+</table></div>
 <p>An anvil's or fletching bench's guide lays a pack's recipe out on its grid as it does the game's own, once a player chooses it in the browser.</p>
-<p>A recipe whose items one of the game's own already takes at the same station is never made (the game's come first): the server says so when it reads the pack. A server has at most 512 recipes of its own.</p>
+<p>The game's own recipes come first. A pack's recipe that uses the same items at the same station as one of the game's is never made, and the server says so when it reads the pack. A server can have 512 recipes of its own.</p>
 
 <h2 id="shops">Shops</h2>
-<p>Each table in a <code>shops/*.toml</code> file adds goods to what a townsperson of one trade sells, with their prices. Their shop page shows a rule's goods first, then the trade's own as room allows (four rows), or the rules' goods alone where one replaces them.</p>
+<p>Each table in a <code>shops/*.toml</code> file adds goods, with prices, to what townspeople of one trade sell. The shop page has four rows. It shows a rule's goods first and fills the rest with the trade's own, unless the rule replaces them.</p>
 <pre><code># shops/gems.toml
 [blacksmith_rubies]
 job = "blacksmith"
 town = "any"
 sell = ["15 ruby", "160 ruby_sword"]
 replace = false</code></pre>
-<table>
+<div class="table"><table>
 <tr><th>Key</th><th>What it is</th></tr>
 <tr><td><code>job</code></td><td>The trade: blacksmith, carpenter, merchant, cook, farmer, innkeeper, baker, librarian, miller, lookout, woodcutter, fisher, herder, orchardist, florist, guard, stargazer, aquarist, petkeeper or miner (the clinic's healer sells nothing)</td></tr>
 <tr><td><code>town</code></td><td><code>any</code> (default), <code>threatened</code> (its Voxelord still there) or <code>freed</code></td></tr>
 <tr><td><code>sell</code></td><td>Up to four, each <code>"PRICE ITEM"</code>, a price of 1 to 1,000,000 coins</td></tr>
 <tr><td><code>replace</code></td><td><code>true</code>: none of the trade's own goods</td></tr>
-</table>
-<p>Plugins read and set a trade's goods too (<a href="api-world.html">World.shop_goods</a>, <code>World.set_shop_goods</code>): a plugin's goods stand for the session in place of a pack's rule for the same trade and towns.</p>
-<p>An example pack (a RUBY, a RUBY SWORD authored lying along Z and a RUBY HELMET, the sword and helmet forged on the anvil, rubies smelted from a resonance crystal, and a blacksmith selling the ruby and the sword) is in the game's source as <code>plugins-examples/packs/gems</code>; the creatures pack's GLIMMERKIT drops its rubies.</p>
+</table></div>
+<p>Plugins can read and set a trade's goods too (<a href="api-world.html">World.shop_goods</a>, <code>World.set_shop_goods</code>). What a plugin sets replaces a pack's rule for the same trade and towns until the server stops.</p>
+<p>The <code>gems</code> example pack has a RUBY, a RUBY SWORD and a RUBY HELMET. The sword and helmet are forged on the anvil, rubies are smelted from a resonance crystal, and blacksmiths sell the ruby and the sword. The creatures pack's GLIMMERKIT drops its rubies.</p>
 
 <h2 id="with-plugins">With plugins</h2>
-<p>Packs are applied first, then plugins hear of it: a plugin's <code>LootRolled</code> sees a pack's items among the loot, and its <code>CreatureSpawning</code> sees the pack's species, and either may change them again.</p>
+<p>Packs are applied first, and plugins see the result. A plugin's <code>LootRolled</code> handler sees a pack's items among the loot, its <code>CreatureSpawning</code> handler sees a pack's species, and either may change them again.</p>
 
-<h2 id="not-yet">Not yet</h2>
-<p>Sounds and music of a pack's own (no recorded audio travels: a species calls with one of the game's cries); item behaviours of a pack's own beyond the game's kinds (an item does what one of the game's does, never something new: that is a plugin's work); code run on players' headsets; world generation (new blocks, ores, biomes or structures). Each would come with a later game update, and this page will say when.</p>
+<h2 id="what-packs-cannot-do-yet">What packs cannot do yet</h2>
+<ul>
+<li>Sounds and music. No recorded audio is sent to headsets, which is why a species calls with one of the game's cries.</li>
+<li>New item behaviours. An item does what one of the game's kinds does. Anything else is a plugin's job.</li>
+<li>Code that runs on players' headsets.</li>
+<li>World generation: new blocks, ores, biomes or structures.</li>
+</ul>
+<p>Each of these needs a game update first. This page will say when one arrives.</p>
 </main>
 <div class="pager"><a class="prev" href="api-basics.html">← Writing a plugin</a><a class="next" href="api.html">Overview →</a></div>
 <footer>VoxelMon is made by K-Gaming Network. <a href="https://github.com/Karagra/voxelmon-server/releases">Downloads</a> · <a href="https://karagra.github.io/voxelmon-legal/">Privacy policy</a> · <a href="https://karagra.github.io/voxelmon-legal/terms-of-service.html">Terms of service</a></footer>
 </div>
-<script src="search.js?v=9fb854e4f3"></script>
+<script src="search.js?v=c3c60235a5"></script>
 </body>
 </html>

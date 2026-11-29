@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>API reference · VoxelMon Server</title>
-<link rel="stylesheet" href="style.css?v=9fb854e4f3">
+<link rel="stylesheet" href="style.css?v=c3c60235a5">
 <script>try{document.documentElement.dataset.lang=localStorage.getItem("voxelmon-lang")||"rs"}catch(e){document.documentElement.dataset.lang="rs"}</script>
 </head>
 <body>
@@ -12,7 +12,7 @@
 <nav aria-label="Site">
 <a class="brand" href="index.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 21 7.5 12 12.5 3 7.5Z" fill="#7ea6f5"/><path d="M3 7.5 12 12.5V22L3 17Z" fill="#1d3f8f"/><path d="M21 7.5 12 12.5V22L21 17Z" fill="#2d5fcf"/></svg>VoxelMon Server</a>
 <div class="search"><input type="search" id="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><div id="results"></div></div>
-<p class="caption">Getting started</p>
+<p class="caption">Running a server</p>
 <ul>
 <li><a href="index.html">Overview</a></li>
 <li><a href="install.html">Installing and running</a></li>
@@ -23,7 +23,7 @@
 </ul>
 <p class="caption">Plugins and packs</p>
 <ul>
-<li><a href="plugins.html">Introduction</a></li>
+<li><a href="plugins.html">Overview</a></li>
 <li><a href="api-basics.html">Writing a plugin</a></li>
 <li><a href="content-packs.html">Content packs</a></li>
 </ul>
@@ -64,10 +64,9 @@
 <header><label class="menu-button" for="menu" aria-label="Menu">☰</label><div class="crumbs"><a href="index.html">Docs</a> » API reference » API reference</div></header>
 <main>
 <h1>API reference</h1>
-<div class="note"><strong>Being built.</strong> 317 of 323 calls and 19 of 55 events work on servers today; every page marks the rest <span class="soon">not yet</span>.</div>
-<p class="lead">Every type a plugin uses, the same in Rust and Java: pick the language at the bottom of the side menu and every signature follows. The <a href="api-events.html">Events</a> page lists everything a plugin can react to.</p>
-<p>In Rust a call returns <code>voxelmon::Result&lt;T&gt;</code>; in Java it throws <code>ApiException</code>, and a value that may be missing is an <code>Optional</code>. A <span class="need">need</span> beside a method names what the plugin's manifest must ask for (<a href="api-basics.html#needs">needs</a>); everything else only reads.</p>
-<table class="ref"><tr><th>Page</th><th>What it is</th></tr>
+<p class="lead">Every type a plugin can use. The API is the same in Rust and Java: choose a language at the bottom of the side menu and the signatures on every page switch to it.</p>
+<p>In Rust a call returns <code>voxelmon_plugin_sdk::Result&lt;T&gt;</code>. In Java it throws <code>ApiException</code>, and a value that may be missing is an <code>Optional</code>. <a href="api-basics.html#when-a-call-fails">When a call fails</a> lists the errors.</p><p>A tag such as <span class="need">player_data</span> beside a method is a <a href="api-basics.html#needs">need</a>: the plugin's manifest has to ask for it before the call is allowed. Methods without a tag only read, and any plugin may call them.</p>
+<div class="table"><table class="ref"><tr><th>Page</th><th>What it is</th></tr>
 <tr><td><a href="api-events.html">Events</a></td><td>Everything a plugin can react to. Some events come before something happens and can stop it; the rest say it has happened.</td></tr>
 <tr><td><a href="api-server.html">Server</a></td><td>The running server: its players, world, settings, console and this plugin&#x27;s own settings and log.</td></tr>
 <tr><td><a href="api-plugin.html">Plugin</a></td><td>What a plugin is: the code the server calls as it starts, as the world becomes ready and as it stops.</td></tr>
@@ -94,11 +93,11 @@
 <tr><td><a href="api-team.html">Team</a></td><td>A player&#x27;s Voxelmon: the four cubes on their belt, and those stored.</td></tr>
 <tr><td><a href="api-battle.html">Battle</a></td><td>A turn-based battle between a player&#x27;s Voxelmon and a wild one, a trainer&#x27;s or a guardian.</td></tr>
 <tr><td><a href="api-types.html">Types</a></td><td>The small values every page uses: places, block positions, IDs, colours, times and settings.</td></tr>
-</table>
+</table></div>
 </main>
 <div class="pager"><a class="prev" href="content-packs.html">← Content packs</a><a class="next" href="api-events.html">Events →</a></div>
 <footer>VoxelMon is made by K-Gaming Network. <a href="https://github.com/Karagra/voxelmon-server/releases">Downloads</a> · <a href="https://karagra.github.io/voxelmon-legal/">Privacy policy</a> · <a href="https://karagra.github.io/voxelmon-legal/terms-of-service.html">Terms of service</a></footer>
 </div>
-<script src="search.js?v=9fb854e4f3"></script>
+<script src="search.js?v=c3c60235a5"></script>
 </body>
 </html>

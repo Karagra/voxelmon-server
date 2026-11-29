@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dungeon · VoxelMon Server</title>
-<link rel="stylesheet" href="style.css?v=9fb854e4f3">
+<link rel="stylesheet" href="style.css?v=c3c60235a5">
 <script>try{document.documentElement.dataset.lang=localStorage.getItem("voxelmon-lang")||"rs"}catch(e){document.documentElement.dataset.lang="rs"}</script>
 </head>
 <body>
@@ -12,7 +12,7 @@
 <nav aria-label="Site">
 <a class="brand" href="index.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 21 7.5 12 12.5 3 7.5Z" fill="#7ea6f5"/><path d="M3 7.5 12 12.5V22L3 17Z" fill="#1d3f8f"/><path d="M21 7.5 12 12.5V22L21 17Z" fill="#2d5fcf"/></svg>VoxelMon Server</a>
 <div class="search"><input type="search" id="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><div id="results"></div></div>
-<p class="caption">Getting started</p>
+<p class="caption">Running a server</p>
 <ul>
 <li><a href="index.html">Overview</a></li>
 <li><a href="install.html">Installing and running</a></li>
@@ -23,7 +23,7 @@
 </ul>
 <p class="caption">Plugins and packs</p>
 <ul>
-<li><a href="plugins.html">Introduction</a></li>
+<li><a href="plugins.html">Overview</a></li>
 <li><a href="api-basics.html">Writing a plugin</a></li>
 <li><a href="content-packs.html">Content packs</a></li>
 </ul>
@@ -52,6 +52,7 @@
 <li><a href="api-town.html">Town</a></li>
 <li class="current"><a href="api-dungeon.html" aria-current="page">Dungeon</a>
 <ul>
+<li><a href="#methods">Methods</a></li>
 <li><a href="#dungeontier">DungeonTier</a></li>
 <li><a href="#events">Events</a></li>
 </ul>
@@ -68,34 +69,35 @@
 <header><label class="menu-button" for="menu" aria-label="Menu">☰</label><div class="crumbs"><a href="index.html">Docs</a> » API reference » Dungeon</div></header>
 <main>
 <h1>Dungeon</h1>
-<div class="note ok"><strong>Available.</strong> Every call here works on servers today.</div>
-<p class="kind">Handle: stands for something in the game; its calls fail with <code>Gone</code> once it is gone.</p>
-<p>A dungeon: its tier, its levels, its guardian and its reset.</p>
-<table class="ref"><tr><th>Method</th><th>Description</th></tr>
-<tr id="dungeon-name"><td class="sig"><code class="rs">fn name(&amp;self) -&gt; Result&lt;String&gt;</code><code class="java">String name()</code></td><td>Its name, as its banner shows (CATACOMBS, OVERGROWN HALLS, SANDSTONE TOMB, FROZEN CRYPT, BASALT FORGE).</td></tr>
-<tr id="dungeon-entrance"><td class="sig"><code class="rs">fn entrance(&amp;self) -&gt; Result&lt;<a href="api-types.html#place">Place</a>&gt;</code><code class="java"><a href="api-types.html#place">Place</a> entrance()</code></td><td>Where its stairs begin: the middle of its plaza, over the stairwell.</td></tr>
-<tr id="dungeon-tier"><td class="sig"><code class="rs">fn tier(&amp;self) -&gt; Result&lt;<a href="api-dungeon.html#dungeontier">DungeonTier</a>&gt;</code><code class="java"><a href="api-dungeon.html#dungeontier">DungeonTier</a> tier()</code></td><td>Its tier.</td></tr>
-<tr id="dungeon-lowest-level"><td class="sig"><code class="rs">fn lowest_level(&amp;self) -&gt; Result&lt;i64&gt;</code><code class="java">long lowestLevel()</code></td><td>Its creatures&#x27; lowest level.</td></tr>
-<tr id="dungeon-highest-level"><td class="sig"><code class="rs">fn highest_level(&amp;self) -&gt; Result&lt;i64&gt;</code><code class="java">long highestLevel()</code></td><td>Its creatures&#x27; highest level (its guardian&#x27;s).</td></tr>
-<tr id="dungeon-corrupted"><td class="sig"><code class="rs">fn corrupted(&amp;self) -&gt; Result&lt;bool&gt;</code><code class="java">boolean corrupted()</code></td><td>Whether it is corrupted this time (stronger, better loot).</td></tr>
-<tr id="dungeon-beaten"><td class="sig"><code class="rs">fn beaten(&amp;self) -&gt; Result&lt;bool&gt;</code><code class="java">boolean beaten()</code></td><td>Whether its guardian is beaten and it waits to reset (saved with the world).</td></tr>
-<tr id="dungeon-resets"><td class="sig"><code class="rs">fn resets(&amp;self) -&gt; Result&lt;i64&gt;</code><code class="java">long resets()</code></td><td>How many times it has reset.</td></tr>
-<tr id="dungeon-reset"><td class="sig"><code class="rs">fn reset(&amp;self) -&gt; Result&lt;bool&gt;</code><code class="java">boolean reset()</code> <span class="need" title="Needs world_edit in the manifest">world_edit</span></td><td>Resets a beaten dungeon now, if no player stands over it: one more reset, its corruption rolled again, its guardian waiting again; false if its guardian is not beaten or someone is there. It changes the dungeon&#x27;s saved record only: the reset that comes on its own (the first dawn a full day after its guardian fell, with no player inside) also refills its chests and puts its boss room back.</td></tr>
-</table>
+
+<p class="lead">A dungeon: its tier, its levels, its guardian and its reset.</p>
+<p class="kind">A handle to something in the game. Once that thing is gone, its calls fail with <code>Gone</code>. You get one from <code>world.dungeon_at(...)</code>, <code>world.dungeons_near(...)</code>, <code>player.dungeon</code>.</p>
+<h2 id="methods">Methods</h2>
+<div class="table"><table class="ref"><tr><th>Method</th><th>Description</th></tr>
+<tr id="dungeon-name" data-name="Dungeon.name"><td class="sig"><code class="rs">fn name(&amp;self) -&gt; Result&lt;String&gt;</code><code class="java">String name()</code></td><td>Its name, as its banner shows (CATACOMBS, OVERGROWN HALLS, SANDSTONE TOMB, FROZEN CRYPT, BASALT FORGE).</td></tr>
+<tr id="dungeon-entrance" data-name="Dungeon.entrance"><td class="sig"><code class="rs">fn entrance(&amp;self) -&gt; Result&lt;<a href="api-types.html#place">Place</a>&gt;</code><code class="java"><a href="api-types.html#place">Place</a> entrance()</code></td><td>Where its stairs begin: the middle of its plaza, over the stairwell.</td></tr>
+<tr id="dungeon-tier" data-name="Dungeon.tier"><td class="sig"><code class="rs">fn tier(&amp;self) -&gt; Result&lt;<a href="api-dungeon.html#dungeontier">DungeonTier</a>&gt;</code><code class="java"><a href="api-dungeon.html#dungeontier">DungeonTier</a> tier()</code></td><td>Its tier.</td></tr>
+<tr id="dungeon-lowest-level" data-name="Dungeon.lowest_level"><td class="sig"><code class="rs">fn lowest_level(&amp;self) -&gt; Result&lt;i64&gt;</code><code class="java">long lowestLevel()</code></td><td>Its creatures&#x27; lowest level.</td></tr>
+<tr id="dungeon-highest-level" data-name="Dungeon.highest_level"><td class="sig"><code class="rs">fn highest_level(&amp;self) -&gt; Result&lt;i64&gt;</code><code class="java">long highestLevel()</code></td><td>Its creatures&#x27; highest level (its guardian&#x27;s).</td></tr>
+<tr id="dungeon-corrupted" data-name="Dungeon.corrupted"><td class="sig"><code class="rs">fn corrupted(&amp;self) -&gt; Result&lt;bool&gt;</code><code class="java">boolean corrupted()</code></td><td>Whether it is corrupted this time (stronger, better loot).</td></tr>
+<tr id="dungeon-beaten" data-name="Dungeon.beaten"><td class="sig"><code class="rs">fn beaten(&amp;self) -&gt; Result&lt;bool&gt;</code><code class="java">boolean beaten()</code></td><td>Whether its guardian is beaten and it waits to reset (saved with the world).</td></tr>
+<tr id="dungeon-resets" data-name="Dungeon.resets"><td class="sig"><code class="rs">fn resets(&amp;self) -&gt; Result&lt;i64&gt;</code><code class="java">long resets()</code></td><td>How many times it has reset.</td></tr>
+<tr id="dungeon-reset" data-name="Dungeon.reset"><td class="sig"><code class="rs">fn reset(&amp;self) -&gt; Result&lt;bool&gt;</code><code class="java">boolean reset()</code> <span class="need" title="Needs world_edit in the manifest">world_edit</span></td><td>Resets a beaten dungeon now, if no player stands over it: one more reset, its corruption rolled again, its guardian waiting again; false if its guardian is not beaten or someone is there. It changes the dungeon&#x27;s saved record only: the reset that comes on its own (the first dawn a full day after its guardian fell, with no player inside) also refills its chests and puts its boss room back.</td></tr>
+</table></div>
 <h2 id="dungeontier">DungeonTier</h2>
-<p class="kind">One of a fixed set of values.</p>
 <p>A dungeon&#x27;s tier.</p>
-<table class="ref"><tr><th>Value</th><th>Meaning</th></tr>
+<p class="kind">One of a fixed set of values.</p>
+<div class="table"><table class="ref"><tr><th>Value</th><th>Meaning</th></tr>
 <tr><td class="sig"><code class="rs"><a href="api-dungeon.html#dungeontier">DungeonTier</a>::Copper</code><code class="java"><a href="api-dungeon.html#dungeontier">DungeonTier</a>.COPPER</code></td><td>Copper (levels 10 to 15).</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-dungeon.html#dungeontier">DungeonTier</a>::Iron</code><code class="java"><a href="api-dungeon.html#dungeontier">DungeonTier</a>.IRON</code></td><td>Iron (18 to 24).</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-dungeon.html#dungeontier">DungeonTier</a>::Cobalt</code><code class="java"><a href="api-dungeon.html#dungeontier">DungeonTier</a>.COBALT</code></td><td>Cobalt (28 to 35).</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-dungeon.html#dungeontier">DungeonTier</a>::Voxelium</code><code class="java"><a href="api-dungeon.html#dungeontier">DungeonTier</a>.VOXELIUM</code></td><td>Voxelium (40 to 48).</td></tr>
-</table>
+</table></div>
 <h2 id="events">Events</h2><p>Related <a href="api-events.html">events</a>: <a href="api-events.html#playerentereddungeon"><code>PlayerEnteredDungeon</code></a>, <a href="api-events.html#dungeonbeaten"><code>DungeonBeaten</code></a>, <a href="api-events.html#dungeonreset"><code>DungeonReset</code></a>.</p>
 </main>
 <div class="pager"><a class="prev" href="api-town.html">← Town</a><a class="next" href="api-creature.html">Creature →</a></div>
 <footer>VoxelMon is made by K-Gaming Network. <a href="https://github.com/Karagra/voxelmon-server/releases">Downloads</a> · <a href="https://karagra.github.io/voxelmon-legal/">Privacy policy</a> · <a href="https://karagra.github.io/voxelmon-legal/terms-of-service.html">Terms of service</a></footer>
 </div>
-<script src="search.js?v=9fb854e4f3"></script>
+<script src="search.js?v=c3c60235a5"></script>
 </body>
 </html>

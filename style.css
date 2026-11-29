@@ -3,6 +3,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap");
 
 :root {
+  color-scheme: light dark;
   --text: #16191d;
   --muted: #5b6370;
   --bg: #f3f4f6;
@@ -17,7 +18,8 @@
   --need-ink: #23417e;
   --soon-bg: #e6e8ec;
   --soon-ink: #5b6370;
-  --ok: #2456c9;
+  --scroll: #c3c8d1;
+  --scroll-hover: #2456c9;
   --shadow: 0 1px 2px rgba(15, 20, 30, 0.05), 0 6px 20px rgba(15, 20, 30, 0.06);
   --side: 296px;
   --gap: 14px;
@@ -42,7 +44,8 @@
     --need-ink: #a8c4ff;
     --soon-bg: #22262d;
     --soon-ink: #a3aab4;
-    --ok: #6f9ffa;
+    --scroll: #3c4452;
+    --scroll-hover: #6f9ffa;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
   }
 }
@@ -56,6 +59,32 @@ body {
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
 }
+
+/* Scrollbars in the site's own greys, cobalt under the pointer: the page's, the side menu's,
+   and the ones under wide tables and code. Chromium and Safari draw the rounded thumb below;
+   Firefox takes the two standard properties. */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--scroll);
+  background-clip: padding-box;
+  border: 3px solid transparent;
+  border-radius: 999px;
+  min-height: 40px;
+}
+::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active {
+  background: var(--scroll-hover);
+  background-clip: padding-box;
+}
+html::-webkit-scrollbar { width: 14px; }
+html::-webkit-scrollbar-track { background: var(--bg); }
+nav::-webkit-scrollbar { width: 10px; }
+nav::-webkit-scrollbar-track { margin: 16px 0 60px; }
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: var(--scroll) transparent; }
+  html { scrollbar-width: auto; scrollbar-color: var(--scroll) var(--bg); }
+}
+
 a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 a:hover { color: var(--accent-ink); }
 ::selection { background: var(--accent-soft); }
@@ -74,7 +103,6 @@ nav {
   box-shadow: var(--shadow);
   font-size: 0.93em;
   padding: 6px 10px 24px;
-  scrollbar-width: thin;
 }
 nav .brand {
   display: flex;
@@ -204,18 +232,20 @@ pre {
 }
 pre code { background: none; padding: 0; border-radius: 0; }
 
-/* Tables sit in a rounded card. */
-table {
-  border-collapse: separate;
-  border-spacing: 0;
-  width: 100%;
+/* Tables sit in a rounded card (the build wraps each one), which scrolls sideways when the
+   screen is narrower than the table. */
+.table {
   margin: 14px 0;
-  font-size: 0.93em;
-  display: block;
   overflow-x: auto;
   background: var(--surface);
   border: 1px solid var(--rule);
   border-radius: var(--radius);
+}
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  font-size: 0.93em;
 }
 th, td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
 tr:last-child > td { border-bottom: 0; }
@@ -227,9 +257,8 @@ th {
   text-transform: uppercase;
   color: var(--muted);
 }
-tr:first-child > th:first-child { border-top-left-radius: calc(var(--radius) - 1px); }
-tr:first-child > th:last-child { border-top-right-radius: calc(var(--radius) - 1px); }
 tbody tr:hover > td, table > tr:hover > td { background: color-mix(in srgb, var(--sunk) 45%, transparent); }
+tr:target > td { background: var(--accent-soft); }
 td code { white-space: nowrap; }
 table.ref td.type { white-space: nowrap; font-family: var(--mono); font-size: 0.86em; color: var(--type); }
 table.ref td.type a { color: var(--type); }
@@ -260,8 +289,6 @@ td.sig code a:hover { text-decoration: underline; }
   max-width: 46em;
 }
 .note strong { color: var(--accent-ink); }
-.note.ok { background: color-mix(in srgb, var(--ok) 14%, var(--surface)); }
-.note.ok strong { color: var(--ok); }
 p.kind { color: var(--muted); font-size: 0.92em; margin-top: 0; }
 p.kind code { font-size: 0.95em; }
 
@@ -347,6 +374,11 @@ html[data-lang="java"] .rs, html:not([data-lang="java"]) .java { display: none; 
 }
 .codebar button:hover { background: #2456c9; border-color: #2456c9; color: #fff; }
 .codebar button.done { background: #1d3a73; border-color: #2c58b0; color: #cfe0ff; }
+.codebox ::-webkit-scrollbar-thumb { background: #3a3f47; background-clip: padding-box; }
+.codebox ::-webkit-scrollbar-thumb:hover { background: #6f9ffa; background-clip: padding-box; }
+@supports not selector(::-webkit-scrollbar) {
+  .codebox pre { scrollbar-color: #3a3f47 transparent; }
+}
 .codebox pre {
   margin: 0;
   border: 0;

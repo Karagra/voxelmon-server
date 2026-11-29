@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Creature · VoxelMon Server</title>
-<link rel="stylesheet" href="style.css?v=9fb854e4f3">
+<link rel="stylesheet" href="style.css?v=c3c60235a5">
 <script>try{document.documentElement.dataset.lang=localStorage.getItem("voxelmon-lang")||"rs"}catch(e){document.documentElement.dataset.lang="rs"}</script>
 </head>
 <body>
@@ -12,7 +12,7 @@
 <nav aria-label="Site">
 <a class="brand" href="index.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 21 7.5 12 12.5 3 7.5Z" fill="#7ea6f5"/><path d="M3 7.5 12 12.5V22L3 17Z" fill="#1d3f8f"/><path d="M21 7.5 12 12.5V22L21 17Z" fill="#2d5fcf"/></svg>VoxelMon Server</a>
 <div class="search"><input type="search" id="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><div id="results"></div></div>
-<p class="caption">Getting started</p>
+<p class="caption">Running a server</p>
 <ul>
 <li><a href="index.html">Overview</a></li>
 <li><a href="install.html">Installing and running</a></li>
@@ -23,7 +23,7 @@
 </ul>
 <p class="caption">Plugins and packs</p>
 <ul>
-<li><a href="plugins.html">Introduction</a></li>
+<li><a href="plugins.html">Overview</a></li>
 <li><a href="api-basics.html">Writing a plugin</a></li>
 <li><a href="content-packs.html">Content packs</a></li>
 </ul>
@@ -53,7 +53,7 @@
 <li><a href="api-dungeon.html">Dungeon</a></li>
 <li class="current"><a href="api-creature.html" aria-current="page">Creature</a>
 <ul>
-<li><a href="#description">Description</a></li>
+<li><a href="#methods">Methods</a></li>
 <li><a href="#stats">Stats</a></li>
 <li><a href="#size">Size</a></li>
 <li><a href="#status">Status</a></li>
@@ -72,49 +72,50 @@
 <header><label class="menu-button" for="menu" aria-label="Menu">☰</label><div class="crumbs"><a href="index.html">Docs</a> » API reference » Creature</div></header>
 <main>
 <h1>Creature</h1>
-<div class="note ok"><strong>Available.</strong> Every call here works on servers today.</div>
-<p class="kind">Handle: stands for something in the game; its calls fail with <code>Gone</code> once it is gone.</p>
-<p>One Voxelmon: wild, a player&#x27;s companion, or kept in a player&#x27;s team.</p>
-<table class="ref"><tr><th>Method</th><th>Description</th></tr>
-<tr id="creature-id"><td class="sig"><code class="rs">fn id(&amp;self) -&gt; Result&lt;<a href="api-types.html#creatureid">CreatureId</a>&gt;</code><code class="java">long id()</code></td><td>Its lasting ID.</td></tr>
-<tr id="creature-species"><td class="sig"><code class="rs">fn species(&amp;self) -&gt; Result&lt;<a href="api-species.html">Species</a>&gt;</code><code class="java"><a href="api-species.html">Species</a> species()</code></td><td>Its species.</td></tr>
-<tr id="creature-level"><td class="sig"><code class="rs">fn level(&amp;self) -&gt; Result&lt;i64&gt;</code><code class="java">long level()</code></td><td>Its level.</td></tr>
-<tr id="creature-experience"><td class="sig"><code class="rs">fn experience(&amp;self) -&gt; Result&lt;i64&gt;</code><code class="java">long experience()</code></td><td>Experience toward its next level.</td></tr>
-<tr id="creature-health"><td class="sig"><code class="rs">fn health(&amp;self) -&gt; Result&lt;f64&gt;</code><code class="java">double health()</code></td><td>Its health now.</td></tr>
-<tr id="creature-max-health"><td class="sig"><code class="rs">fn max_health(&amp;self) -&gt; Result&lt;f64&gt;</code><code class="java">double maxHealth()</code></td><td>Its most health.</td></tr>
-<tr id="creature-size"><td class="sig"><code class="rs">fn size(&amp;self) -&gt; Result&lt;<a href="api-creature.html#size">Size</a>&gt;</code><code class="java"><a href="api-creature.html#size">Size</a> size()</code></td><td>How large it is.</td></tr>
-<tr id="creature-moves"><td class="sig"><code class="rs">fn moves(&amp;self) -&gt; Result&lt;Vec&lt;<a href="api-species.html#move">Move</a>&gt;&gt;</code><code class="java">List&lt;<a href="api-species.html#move">Move</a>&gt; moves()</code></td><td>The moves it knows (up to four).</td></tr>
-<tr id="creature-stats"><td class="sig"><code class="rs">fn stats(&amp;self) -&gt; Result&lt;<a href="api-creature.html#stats">Stats</a>&gt;</code><code class="java"><a href="api-creature.html#stats">Stats</a> stats()</code></td><td>Its battle stats at its level.</td></tr>
-<tr id="creature-status"><td class="sig"><code class="rs">fn status(&amp;self) -&gt; Result&lt;<a href="api-creature.html#status">Status</a>&gt;</code><code class="java"><a href="api-creature.html#status">Status</a> status()</code></td><td>A status it suffers in battle.</td></tr>
-<tr id="creature-owner"><td class="sig"><code class="rs">fn owner(&amp;self) -&gt; Result&lt;Option&lt;<a href="api-types.html#playerid">PlayerId</a>&gt;&gt;</code><code class="java">Optional&lt;String&gt; owner()</code></td><td>Its player, if it is someone&#x27;s.</td></tr>
-<tr id="creature-state"><td class="sig"><code class="rs">fn state(&amp;self) -&gt; Result&lt;<a href="api-creature.html#creaturestate">CreatureState</a>&gt;</code><code class="java"><a href="api-creature.html#creaturestate">CreatureState</a> state()</code></td><td>Where it is.</td></tr>
-<tr id="creature-position"><td class="sig"><code class="rs">fn position(&amp;self) -&gt; Result&lt;Option&lt;<a href="api-types.html#place">Place</a>&gt;&gt;</code><code class="java">Optional&lt;<a href="api-types.html#place">Place</a>&gt; position()</code></td><td>Where it is, if in the world.</td></tr>
-<tr id="creature-set-level"><td class="sig"><code class="rs">fn set_level(&amp;self, level: i64) -&gt; Result&lt;()&gt;</code><code class="java">void setLevel(long level)</code> <span class="need" title="Needs creatures in the manifest">creatures</span></td><td>Sets its level (its stats follow).</td></tr>
-<tr id="creature-add-experience"><td class="sig"><code class="rs">fn add_experience(&amp;self, amount: i64) -&gt; Result&lt;()&gt;</code><code class="java">void addExperience(long amount)</code> <span class="need" title="Needs creatures in the manifest">creatures</span></td><td>Gives experience (it may level up and evolve).</td></tr>
-<tr id="creature-heal"><td class="sig"><code class="rs">fn heal(&amp;self, amount: f64) -&gt; Result&lt;()&gt;</code><code class="java">void heal(double amount)</code></td><td>Gives back health.</td></tr>
-<tr id="creature-heal-fully"><td class="sig"><code class="rs">fn heal_fully(&amp;self) -&gt; Result&lt;()&gt;</code><code class="java">void healFully()</code></td><td>Health, moves and status restored, as at a clinic.</td></tr>
-<tr id="creature-damage"><td class="sig"><code class="rs">fn damage(&amp;self, amount: f64) -&gt; Result&lt;()&gt;</code><code class="java">void damage(double amount)</code></td><td>Hurts it.</td></tr>
-<tr id="creature-teach"><td class="sig"><code class="rs">fn teach(&amp;self, r#move: <a href="api-species.html#move">Move</a>, slot: i64) -&gt; Result&lt;()&gt;</code><code class="java">void teach(<a href="api-species.html#move">Move</a> move, long slot)</code> <span class="need" title="Needs creatures in the manifest">creatures</span></td><td>Teaches a move in place of the one in that slot (0 to 3).</td></tr>
-<tr id="creature-teleport"><td class="sig"><code class="rs">fn teleport(&amp;self, place: <a href="api-types.html#place">Place</a>) -&gt; Result&lt;()&gt;</code><code class="java">void teleport(<a href="api-types.html#place">Place</a> place)</code> <span class="need" title="Needs creatures in the manifest">creatures</span></td><td>Moves it, if in the world.</td></tr>
-<tr id="creature-rile"><td class="sig"><code class="rs">fn rile(&amp;self, player: <a href="api-player.html">Player</a>) -&gt; Result&lt;()&gt;</code><code class="java">void rile(<a href="api-player.html">Player</a> player)</code></td><td>Turns a wild one on a player for a while.</td></tr>
-<tr id="creature-give-to"><td class="sig"><code class="rs">fn give_to(&amp;self, player: <a href="api-player.html">Player</a>) -&gt; Result&lt;bool&gt;</code><code class="java">boolean giveTo(<a href="api-player.html">Player</a> player)</code> <span class="need" title="Needs creatures in the manifest">creatures</span></td><td>Makes a wild one theirs, as if caught; false if their team is full.</td></tr>
-<tr id="creature-challenge"><td class="sig"><code class="rs">fn challenge(&amp;self, player: <a href="api-player.html">Player</a>) -&gt; Result&lt;Option&lt;<a href="api-battle.html">Battle</a>&gt;&gt;</code><code class="java">Optional&lt;<a href="api-battle.html">Battle</a>&gt; challenge(<a href="api-player.html">Player</a> player)</code></td><td>Starts a turn-based battle between a wild one and a player, in a turn-based world.</td></tr>
-<tr id="creature-remove"><td class="sig"><code class="rs">fn remove(&amp;self) -&gt; Result&lt;()&gt;</code><code class="java">void remove()</code> <span class="need" title="Needs creatures in the manifest">creatures</span></td><td>Takes a wild one out of the world.</td></tr>
-</table>
-<h2 id="description">Description</h2><p>A creature has a lasting <code>id</code>. A wild one exists while it is in the world; a player&#x27;s is kept with them. Spawning, changing and removing creatures needs <code>creatures</code>.</p>
+
+<p class="lead">One Voxelmon: wild, a player&#x27;s companion, or kept in a player&#x27;s team.</p>
+<p>A creature has a lasting <code>id</code>. A wild one exists while it is in the world; a player&#x27;s is kept with them. Spawning, changing and removing creatures needs <code>creatures</code>.</p>
+<p class="kind">A handle to something in the game. Once that thing is gone, its calls fail with <code>Gone</code>. You get one from <code>world.creatures_near(...)</code>, a team, and events.</p>
+<h2 id="methods">Methods</h2>
+<div class="table"><table class="ref"><tr><th>Method</th><th>Description</th></tr>
+<tr id="creature-id" data-name="Creature.id"><td class="sig"><code class="rs">fn id(&amp;self) -&gt; Result&lt;<a href="api-types.html#creatureid">CreatureId</a>&gt;</code><code class="java">long id()</code></td><td>Its lasting ID.</td></tr>
+<tr id="creature-species" data-name="Creature.species"><td class="sig"><code class="rs">fn species(&amp;self) -&gt; Result&lt;<a href="api-species.html">Species</a>&gt;</code><code class="java"><a href="api-species.html">Species</a> species()</code></td><td>Its species.</td></tr>
+<tr id="creature-level" data-name="Creature.level"><td class="sig"><code class="rs">fn level(&amp;self) -&gt; Result&lt;i64&gt;</code><code class="java">long level()</code></td><td>Its level.</td></tr>
+<tr id="creature-experience" data-name="Creature.experience"><td class="sig"><code class="rs">fn experience(&amp;self) -&gt; Result&lt;i64&gt;</code><code class="java">long experience()</code></td><td>Experience toward its next level.</td></tr>
+<tr id="creature-health" data-name="Creature.health"><td class="sig"><code class="rs">fn health(&amp;self) -&gt; Result&lt;f64&gt;</code><code class="java">double health()</code></td><td>Its health now.</td></tr>
+<tr id="creature-max-health" data-name="Creature.max_health"><td class="sig"><code class="rs">fn max_health(&amp;self) -&gt; Result&lt;f64&gt;</code><code class="java">double maxHealth()</code></td><td>Its most health.</td></tr>
+<tr id="creature-size" data-name="Creature.size"><td class="sig"><code class="rs">fn size(&amp;self) -&gt; Result&lt;<a href="api-creature.html#size">Size</a>&gt;</code><code class="java"><a href="api-creature.html#size">Size</a> size()</code></td><td>How large it is.</td></tr>
+<tr id="creature-moves" data-name="Creature.moves"><td class="sig"><code class="rs">fn moves(&amp;self) -&gt; Result&lt;Vec&lt;<a href="api-species.html#move">Move</a>&gt;&gt;</code><code class="java">List&lt;<a href="api-species.html#move">Move</a>&gt; moves()</code></td><td>The moves it knows (up to four).</td></tr>
+<tr id="creature-stats" data-name="Creature.stats"><td class="sig"><code class="rs">fn stats(&amp;self) -&gt; Result&lt;<a href="api-creature.html#stats">Stats</a>&gt;</code><code class="java"><a href="api-creature.html#stats">Stats</a> stats()</code></td><td>Its battle stats at its level.</td></tr>
+<tr id="creature-status" data-name="Creature.status"><td class="sig"><code class="rs">fn status(&amp;self) -&gt; Result&lt;<a href="api-creature.html#status">Status</a>&gt;</code><code class="java"><a href="api-creature.html#status">Status</a> status()</code></td><td>A status it suffers in battle.</td></tr>
+<tr id="creature-owner" data-name="Creature.owner"><td class="sig"><code class="rs">fn owner(&amp;self) -&gt; Result&lt;Option&lt;<a href="api-types.html#playerid">PlayerId</a>&gt;&gt;</code><code class="java">Optional&lt;String&gt; owner()</code></td><td>Its player, if it is someone&#x27;s.</td></tr>
+<tr id="creature-state" data-name="Creature.state"><td class="sig"><code class="rs">fn state(&amp;self) -&gt; Result&lt;<a href="api-creature.html#creaturestate">CreatureState</a>&gt;</code><code class="java"><a href="api-creature.html#creaturestate">CreatureState</a> state()</code></td><td>Where it is.</td></tr>
+<tr id="creature-position" data-name="Creature.position"><td class="sig"><code class="rs">fn position(&amp;self) -&gt; Result&lt;Option&lt;<a href="api-types.html#place">Place</a>&gt;&gt;</code><code class="java">Optional&lt;<a href="api-types.html#place">Place</a>&gt; position()</code></td><td>Where it is, if in the world.</td></tr>
+<tr id="creature-set-level" data-name="Creature.set_level"><td class="sig"><code class="rs">fn set_level(&amp;self, level: i64) -&gt; Result&lt;()&gt;</code><code class="java">void setLevel(long level)</code> <span class="need" title="Needs creatures in the manifest">creatures</span></td><td>Sets its level (its stats follow).</td></tr>
+<tr id="creature-add-experience" data-name="Creature.add_experience"><td class="sig"><code class="rs">fn add_experience(&amp;self, amount: i64) -&gt; Result&lt;()&gt;</code><code class="java">void addExperience(long amount)</code> <span class="need" title="Needs creatures in the manifest">creatures</span></td><td>Gives experience (it may level up and evolve).</td></tr>
+<tr id="creature-heal" data-name="Creature.heal"><td class="sig"><code class="rs">fn heal(&amp;self, amount: f64) -&gt; Result&lt;()&gt;</code><code class="java">void heal(double amount)</code></td><td>Gives back health.</td></tr>
+<tr id="creature-heal-fully" data-name="Creature.heal_fully"><td class="sig"><code class="rs">fn heal_fully(&amp;self) -&gt; Result&lt;()&gt;</code><code class="java">void healFully()</code></td><td>Health, moves and status restored, as at a clinic.</td></tr>
+<tr id="creature-damage" data-name="Creature.damage"><td class="sig"><code class="rs">fn damage(&amp;self, amount: f64) -&gt; Result&lt;()&gt;</code><code class="java">void damage(double amount)</code></td><td>Hurts it.</td></tr>
+<tr id="creature-teach" data-name="Creature.teach"><td class="sig"><code class="rs">fn teach(&amp;self, r#move: <a href="api-species.html#move">Move</a>, slot: i64) -&gt; Result&lt;()&gt;</code><code class="java">void teach(<a href="api-species.html#move">Move</a> move, long slot)</code> <span class="need" title="Needs creatures in the manifest">creatures</span></td><td>Teaches a move in place of the one in that slot (0 to 3).</td></tr>
+<tr id="creature-teleport" data-name="Creature.teleport"><td class="sig"><code class="rs">fn teleport(&amp;self, place: <a href="api-types.html#place">Place</a>) -&gt; Result&lt;()&gt;</code><code class="java">void teleport(<a href="api-types.html#place">Place</a> place)</code> <span class="need" title="Needs creatures in the manifest">creatures</span></td><td>Moves it, if in the world.</td></tr>
+<tr id="creature-rile" data-name="Creature.rile"><td class="sig"><code class="rs">fn rile(&amp;self, player: <a href="api-player.html">Player</a>) -&gt; Result&lt;()&gt;</code><code class="java">void rile(<a href="api-player.html">Player</a> player)</code></td><td>Turns a wild one on a player for a while.</td></tr>
+<tr id="creature-give-to" data-name="Creature.give_to"><td class="sig"><code class="rs">fn give_to(&amp;self, player: <a href="api-player.html">Player</a>) -&gt; Result&lt;bool&gt;</code><code class="java">boolean giveTo(<a href="api-player.html">Player</a> player)</code> <span class="need" title="Needs creatures in the manifest">creatures</span></td><td>Makes a wild one theirs, as if caught; false if their team is full.</td></tr>
+<tr id="creature-challenge" data-name="Creature.challenge"><td class="sig"><code class="rs">fn challenge(&amp;self, player: <a href="api-player.html">Player</a>) -&gt; Result&lt;Option&lt;<a href="api-battle.html">Battle</a>&gt;&gt;</code><code class="java">Optional&lt;<a href="api-battle.html">Battle</a>&gt; challenge(<a href="api-player.html">Player</a> player)</code></td><td>Starts a turn-based battle between a wild one and a player, in a turn-based world.</td></tr>
+<tr id="creature-remove" data-name="Creature.remove"><td class="sig"><code class="rs">fn remove(&amp;self) -&gt; Result&lt;()&gt;</code><code class="java">void remove()</code> <span class="need" title="Needs creatures in the manifest">creatures</span></td><td>Takes a wild one out of the world.</td></tr>
+</table></div>
 <h2 id="stats">Stats</h2>
-<p class="kind">Plain data, copied: fields in both directions.</p>
 <p>A creature&#x27;s battle stats.</p>
-<table class="ref"><tr><th>Field</th><th>Description</th></tr>
+<p class="kind">Plain data, copied between the server and the plugin.</p>
+<div class="table"><table class="ref"><tr><th>Field</th><th>Description</th></tr>
 <tr><td class="sig"><code class="rs">health: i64</code><code class="java">long health()</code></td><td>Most health.</td></tr>
 <tr><td class="sig"><code class="rs">attack: i64</code><code class="java">long attack()</code></td><td>Attack.</td></tr>
 <tr><td class="sig"><code class="rs">defense: i64</code><code class="java">long defense()</code></td><td>Defense.</td></tr>
 <tr><td class="sig"><code class="rs">speed: i64</code><code class="java">long speed()</code></td><td>Battle speed: who moves first.</td></tr>
-</table>
+</table></div>
 <h2 id="size">Size</h2>
-<p class="kind">One of a fixed set of values.</p>
 <p>How large a creature is drawn.</p>
-<table class="ref"><tr><th>Value</th><th>Meaning</th></tr>
+<p class="kind">One of a fixed set of values.</p>
+<div class="table"><table class="ref"><tr><th>Value</th><th>Meaning</th></tr>
 <tr><td class="sig"><code class="rs"><a href="api-creature.html#size">Size</a>::Microscopic</code><code class="java"><a href="api-creature.html#size">Size</a>.MICROSCOPIC</code></td><td>Microscopic.</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-creature.html#size">Size</a>::Tiny</code><code class="java"><a href="api-creature.html#size">Size</a>.TINY</code></td><td>Tiny.</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-creature.html#size">Size</a>::Petite</code><code class="java"><a href="api-creature.html#size">Size</a>.PETITE</code></td><td>Petite.</td></tr>
@@ -125,33 +126,33 @@
 <tr><td class="sig"><code class="rs"><a href="api-creature.html#size">Size</a>::Gigantic</code><code class="java"><a href="api-creature.html#size">Size</a>.GIGANTIC</code></td><td>Gigantic.</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-creature.html#size">Size</a>::Colossal</code><code class="java"><a href="api-creature.html#size">Size</a>.COLOSSAL</code></td><td>Colossal.</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-creature.html#size">Size</a>::Voxelord</code><code class="java"><a href="api-creature.html#size">Size</a>.VOXELORD</code></td><td>A town&#x27;s Voxelord.</td></tr>
-</table>
+</table></div>
 <h2 id="status">Status</h2>
-<p class="kind">One of a fixed set of values.</p>
 <p>A battle status.</p>
-<table class="ref"><tr><th>Value</th><th>Meaning</th></tr>
+<p class="kind">One of a fixed set of values.</p>
+<div class="table"><table class="ref"><tr><th>Value</th><th>Meaning</th></tr>
 <tr><td class="sig"><code class="rs"><a href="api-creature.html#status">Status</a>::Healthy</code><code class="java"><a href="api-creature.html#status">Status</a>.HEALTHY</code></td><td>None.</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-creature.html#status">Status</a>::Burn</code><code class="java"><a href="api-creature.html#status">Status</a>.BURN</code></td><td>Burned.</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-creature.html#status">Status</a>::Poison</code><code class="java"><a href="api-creature.html#status">Status</a>.POISON</code></td><td>Poisoned.</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-creature.html#status">Status</a>::Frost</code><code class="java"><a href="api-creature.html#status">Status</a>.FROST</code></td><td>Frozen.</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-creature.html#status">Status</a>::Paralysis</code><code class="java"><a href="api-creature.html#status">Status</a>.PARALYSIS</code></td><td>Paralysed.</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-creature.html#status">Status</a>::Sleep</code><code class="java"><a href="api-creature.html#status">Status</a>.SLEEP</code></td><td>Asleep.</td></tr>
-</table>
+</table></div>
 <h2 id="creaturestate">CreatureState</h2>
-<p class="kind">One of a fixed set of values.</p>
 <p>Where a creature is.</p>
-<table class="ref"><tr><th>Value</th><th>Meaning</th></tr>
+<p class="kind">One of a fixed set of values.</p>
+<div class="table"><table class="ref"><tr><th>Value</th><th>Meaning</th></tr>
 <tr><td class="sig"><code class="rs"><a href="api-creature.html#creaturestate">CreatureState</a>::Wild</code><code class="java"><a href="api-creature.html#creaturestate">CreatureState</a>.WILD</code></td><td>Wild, in the world.</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-creature.html#creaturestate">CreatureState</a>::Out</code><code class="java"><a href="api-creature.html#creaturestate">CreatureState</a>.OUT</code></td><td>A player&#x27;s companion, out of its cube.</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-creature.html#creaturestate">CreatureState</a>::InCube</code><code class="java"><a href="api-creature.html#creaturestate">CreatureState</a>.IN_CUBE</code></td><td>In a cube on its player&#x27;s belt.</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-creature.html#creaturestate">CreatureState</a>::Stored</code><code class="java"><a href="api-creature.html#creaturestate">CreatureState</a>.STORED</code></td><td>In its player&#x27;s storage.</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-creature.html#creaturestate">CreatureState</a>::InBattle</code><code class="java"><a href="api-creature.html#creaturestate">CreatureState</a>.IN_BATTLE</code></td><td>In a battle.</td></tr>
-</table>
+</table></div>
 <h2 id="events">Events</h2><p>Related <a href="api-events.html">events</a>: <a href="api-events.html#creaturespawning"><code>CreatureSpawning</code></a>, <a href="api-events.html#creaturespawned"><code>CreatureSpawned</code></a>, <a href="api-events.html#creaturedamaging"><code>CreatureDamaging</code></a>, <a href="api-events.html#creaturebeaten"><code>CreatureBeaten</code></a>, <a href="api-events.html#captureattempt"><code>CaptureAttempt</code></a>, <a href="api-events.html#creaturecaptured"><code>CreatureCaptured</code></a>, <a href="api-events.html#creaturelevelledup"><code>CreatureLevelledUp</code></a>, <a href="api-events.html#creatureevolving"><code>CreatureEvolving</code></a>, <a href="api-events.html#creatureevolved"><code>CreatureEvolved</code></a>, <a href="api-events.html#companionsentout"><code>CompanionSentOut</code></a>, <a href="api-events.html#companionrecalled"><code>CompanionRecalled</code></a>, <a href="api-events.html#creaturepetted"><code>CreaturePetted</code></a>.</p>
 </main>
 <div class="pager"><a class="prev" href="api-dungeon.html">← Dungeon</a><a class="next" href="api-species.html">Species →</a></div>
 <footer>VoxelMon is made by K-Gaming Network. <a href="https://github.com/Karagra/voxelmon-server/releases">Downloads</a> · <a href="https://karagra.github.io/voxelmon-legal/">Privacy policy</a> · <a href="https://karagra.github.io/voxelmon-legal/terms-of-service.html">Terms of service</a></footer>
 </div>
-<script src="search.js?v=9fb854e4f3"></script>
+<script src="search.js?v=c3c60235a5"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Species · VoxelMon Server</title>
-<link rel="stylesheet" href="style.css?v=9fb854e4f3">
+<link rel="stylesheet" href="style.css?v=c3c60235a5">
 <script>try{document.documentElement.dataset.lang=localStorage.getItem("voxelmon-lang")||"rs"}catch(e){document.documentElement.dataset.lang="rs"}</script>
 </head>
 <body>
@@ -12,7 +12,7 @@
 <nav aria-label="Site">
 <a class="brand" href="index.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 21 7.5 12 12.5 3 7.5Z" fill="#7ea6f5"/><path d="M3 7.5 12 12.5V22L3 17Z" fill="#1d3f8f"/><path d="M21 7.5 12 12.5V22L21 17Z" fill="#2d5fcf"/></svg>VoxelMon Server</a>
 <div class="search"><input type="search" id="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><div id="results"></div></div>
-<p class="caption">Getting started</p>
+<p class="caption">Running a server</p>
 <ul>
 <li><a href="index.html">Overview</a></li>
 <li><a href="install.html">Installing and running</a></li>
@@ -23,7 +23,7 @@
 </ul>
 <p class="caption">Plugins and packs</p>
 <ul>
-<li><a href="plugins.html">Introduction</a></li>
+<li><a href="plugins.html">Overview</a></li>
 <li><a href="api-basics.html">Writing a plugin</a></li>
 <li><a href="content-packs.html">Content packs</a></li>
 </ul>
@@ -54,6 +54,7 @@
 <li><a href="api-creature.html">Creature</a></li>
 <li class="current"><a href="api-species.html" aria-current="page">Species</a>
 <ul>
+<li><a href="#methods">Methods</a></li>
 <li><a href="#move">Move</a></li>
 <li><a href="#evolution">Evolution</a></li>
 <li><a href="#learnedmove">LearnedMove</a></li>
@@ -74,54 +75,55 @@
 <header><label class="menu-button" for="menu" aria-label="Menu">☰</label><div class="crumbs"><a href="index.html">Docs</a> » API reference » Species</div></header>
 <main>
 <h1>Species</h1>
-<div class="note ok"><strong>Available.</strong> Every call here works on servers today.</div>
-<p class="kind">Handle: stands for something in the game; its calls fail with <code>Gone</code> once it is gone.</p>
-<p>A kind of Voxelmon: its essences, its moves, where it lives and what it becomes. The game&#x27;s own and the server&#x27;s (content packs&#x27; species/*.toml) alike.</p>
-<table class="ref"><tr><th>Method</th><th>Description</th></tr>
-<tr id="species-id"><td class="sig"><code class="rs">fn id(&amp;self) -&gt; Result&lt;i64&gt;</code><code class="java">long id()</code></td><td>Its lasting number (a content pack&#x27;s species: its number while the server runs; keep it by name or key).</td></tr>
-<tr id="species-name"><td class="sig"><code class="rs">fn name(&amp;self) -&gt; Result&lt;String&gt;</code><code class="java">String name()</code></td><td>Its name, such as LUNAPUP.</td></tr>
-<tr id="species-essence"><td class="sig"><code class="rs">fn essence(&amp;self) -&gt; Result&lt;<a href="api-species.html#essence">Essence</a>&gt;</code><code class="java"><a href="api-species.html#essence">Essence</a> essence()</code></td><td>Its first essence.</td></tr>
-<tr id="species-second-essence"><td class="sig"><code class="rs">fn second_essence(&amp;self) -&gt; Result&lt;Option&lt;<a href="api-species.html#essence">Essence</a>&gt;&gt;</code><code class="java">Optional&lt;<a href="api-species.html#essence">Essence</a>&gt; secondEssence()</code></td><td>Its second essence, if it has one.</td></tr>
-<tr id="species-rarity"><td class="sig"><code class="rs">fn rarity(&amp;self) -&gt; Result&lt;<a href="api-species.html#rarity">Rarity</a>&gt;</code><code class="java"><a href="api-species.html#rarity">Rarity</a> rarity()</code></td><td>How often it appears in the wild.</td></tr>
-<tr id="species-temperament"><td class="sig"><code class="rs">fn temperament(&amp;self) -&gt; Result&lt;<a href="api-species.html#temperament">Temperament</a>&gt;</code><code class="java"><a href="api-species.html#temperament">Temperament</a> temperament()</code></td><td>How it treats players.</td></tr>
-<tr id="species-habitats"><td class="sig"><code class="rs">fn habitats(&amp;self) -&gt; Result&lt;Vec&lt;<a href="api-species.html#habitat">Habitat</a>&gt;&gt;</code><code class="java">List&lt;<a href="api-species.html#habitat">Habitat</a>&gt; habitats()</code></td><td>Where it lives.</td></tr>
-<tr id="species-locomotion"><td class="sig"><code class="rs">fn locomotion(&amp;self) -&gt; Result&lt;<a href="api-species.html#locomotion">Locomotion</a>&gt;</code><code class="java"><a href="api-species.html#locomotion">Locomotion</a> locomotion()</code></td><td>Walks, swims or both.</td></tr>
-<tr id="species-evolutions"><td class="sig"><code class="rs">fn evolutions(&amp;self) -&gt; Result&lt;Vec&lt;<a href="api-species.html#evolution">Evolution</a>&gt;&gt;</code><code class="java">List&lt;<a href="api-species.html#evolution">Evolution</a>&gt; evolutions()</code></td><td>What it becomes.</td></tr>
-<tr id="species-base-stats"><td class="sig"><code class="rs">fn base_stats(&amp;self) -&gt; Result&lt;<a href="api-creature.html#stats">Stats</a>&gt;</code><code class="java"><a href="api-creature.html#stats">Stats</a> baseStats()</code></td><td>Its stats before levels.</td></tr>
-<tr id="species-learns"><td class="sig"><code class="rs">fn learns(&amp;self) -&gt; Result&lt;Vec&lt;<a href="api-species.html#learnedmove">LearnedMove</a>&gt;&gt;</code><code class="java">List&lt;<a href="api-species.html#learnedmove">LearnedMove</a>&gt; learns()</code></td><td>The moves it learns, and at which levels.</td></tr>
-<tr id="species-named"><td class="sig"><code class="rs">fn named(name: &amp;str) -&gt; Result&lt;Option&lt;<a href="api-species.html">Species</a>&gt;&gt;</code><code class="java">static Optional&lt;<a href="api-species.html">Species</a>&gt; named(String name)</code></td><td>A species by name (any case), or a content pack&#x27;s by its key (pack:name).</td></tr>
-<tr id="species-by-id"><td class="sig"><code class="rs">fn by_id(id: i64) -&gt; Result&lt;Option&lt;<a href="api-species.html">Species</a>&gt;&gt;</code><code class="java">static Optional&lt;<a href="api-species.html">Species</a>&gt; byId(long id)</code></td><td>A species by number.</td></tr>
-<tr id="species-all"><td class="sig"><code class="rs">fn all() -&gt; Result&lt;Vec&lt;<a href="api-species.html">Species</a>&gt;&gt;</code><code class="java">static List&lt;<a href="api-species.html">Species</a>&gt; all()</code></td><td>Every species: the game&#x27;s own, then the content packs&#x27;.</td></tr>
-</table>
+
+<p class="lead">A kind of Voxelmon: its essences, its moves, where it lives and what it becomes. The game&#x27;s own and the server&#x27;s (content packs&#x27; species/*.toml) alike.</p>
+<p class="kind">A handle to something in the game. Once that thing is gone, its calls fail with <code>Gone</code>. You get one from <code>Species.named(...)</code>, <code>Species.all()</code>, <code>creature.species</code>.</p>
+<h2 id="methods">Methods</h2>
+<div class="table"><table class="ref"><tr><th>Method</th><th>Description</th></tr>
+<tr id="species-id" data-name="Species.id"><td class="sig"><code class="rs">fn id(&amp;self) -&gt; Result&lt;i64&gt;</code><code class="java">long id()</code></td><td>Its lasting number (a content pack&#x27;s species: its number while the server runs; keep it by name or key).</td></tr>
+<tr id="species-name" data-name="Species.name"><td class="sig"><code class="rs">fn name(&amp;self) -&gt; Result&lt;String&gt;</code><code class="java">String name()</code></td><td>Its name, such as LUNAPUP.</td></tr>
+<tr id="species-essence" data-name="Species.essence"><td class="sig"><code class="rs">fn essence(&amp;self) -&gt; Result&lt;<a href="api-species.html#essence">Essence</a>&gt;</code><code class="java"><a href="api-species.html#essence">Essence</a> essence()</code></td><td>Its first essence.</td></tr>
+<tr id="species-second-essence" data-name="Species.second_essence"><td class="sig"><code class="rs">fn second_essence(&amp;self) -&gt; Result&lt;Option&lt;<a href="api-species.html#essence">Essence</a>&gt;&gt;</code><code class="java">Optional&lt;<a href="api-species.html#essence">Essence</a>&gt; secondEssence()</code></td><td>Its second essence, if it has one.</td></tr>
+<tr id="species-rarity" data-name="Species.rarity"><td class="sig"><code class="rs">fn rarity(&amp;self) -&gt; Result&lt;<a href="api-species.html#rarity">Rarity</a>&gt;</code><code class="java"><a href="api-species.html#rarity">Rarity</a> rarity()</code></td><td>How often it appears in the wild.</td></tr>
+<tr id="species-temperament" data-name="Species.temperament"><td class="sig"><code class="rs">fn temperament(&amp;self) -&gt; Result&lt;<a href="api-species.html#temperament">Temperament</a>&gt;</code><code class="java"><a href="api-species.html#temperament">Temperament</a> temperament()</code></td><td>How it treats players.</td></tr>
+<tr id="species-habitats" data-name="Species.habitats"><td class="sig"><code class="rs">fn habitats(&amp;self) -&gt; Result&lt;Vec&lt;<a href="api-species.html#habitat">Habitat</a>&gt;&gt;</code><code class="java">List&lt;<a href="api-species.html#habitat">Habitat</a>&gt; habitats()</code></td><td>Where it lives.</td></tr>
+<tr id="species-locomotion" data-name="Species.locomotion"><td class="sig"><code class="rs">fn locomotion(&amp;self) -&gt; Result&lt;<a href="api-species.html#locomotion">Locomotion</a>&gt;</code><code class="java"><a href="api-species.html#locomotion">Locomotion</a> locomotion()</code></td><td>Walks, swims or both.</td></tr>
+<tr id="species-evolutions" data-name="Species.evolutions"><td class="sig"><code class="rs">fn evolutions(&amp;self) -&gt; Result&lt;Vec&lt;<a href="api-species.html#evolution">Evolution</a>&gt;&gt;</code><code class="java">List&lt;<a href="api-species.html#evolution">Evolution</a>&gt; evolutions()</code></td><td>What it becomes.</td></tr>
+<tr id="species-base-stats" data-name="Species.base_stats"><td class="sig"><code class="rs">fn base_stats(&amp;self) -&gt; Result&lt;<a href="api-creature.html#stats">Stats</a>&gt;</code><code class="java"><a href="api-creature.html#stats">Stats</a> baseStats()</code></td><td>Its stats before levels.</td></tr>
+<tr id="species-learns" data-name="Species.learns"><td class="sig"><code class="rs">fn learns(&amp;self) -&gt; Result&lt;Vec&lt;<a href="api-species.html#learnedmove">LearnedMove</a>&gt;&gt;</code><code class="java">List&lt;<a href="api-species.html#learnedmove">LearnedMove</a>&gt; learns()</code></td><td>The moves it learns, and at which levels.</td></tr>
+<tr id="species-named" data-name="Species.named"><td class="sig"><code class="rs">fn named(name: &amp;str) -&gt; Result&lt;Option&lt;<a href="api-species.html">Species</a>&gt;&gt;</code><code class="java">static Optional&lt;<a href="api-species.html">Species</a>&gt; named(String name)</code></td><td>A species by name (any case), or a content pack&#x27;s by its key (pack:name).</td></tr>
+<tr id="species-by-id" data-name="Species.by_id"><td class="sig"><code class="rs">fn by_id(id: i64) -&gt; Result&lt;Option&lt;<a href="api-species.html">Species</a>&gt;&gt;</code><code class="java">static Optional&lt;<a href="api-species.html">Species</a>&gt; byId(long id)</code></td><td>A species by number.</td></tr>
+<tr id="species-all" data-name="Species.all"><td class="sig"><code class="rs">fn all() -&gt; Result&lt;Vec&lt;<a href="api-species.html">Species</a>&gt;&gt;</code><code class="java">static List&lt;<a href="api-species.html">Species</a>&gt; all()</code></td><td>Every species: the game&#x27;s own, then the content packs&#x27;.</td></tr>
+</table></div>
 <h2 id="move">Move</h2>
-<p class="kind">Handle: stands for something in the game; its calls fail with <code>Gone</code> once it is gone.</p>
 <p>A battle move: the game&#x27;s own or a content pack&#x27;s (moves/*.toml).</p>
-<table class="ref"><tr><th>Method</th><th>Description</th></tr>
-<tr id="move-id"><td class="sig"><code class="rs">fn id(&amp;self) -&gt; Result&lt;i64&gt;</code><code class="java">long id()</code></td><td>Its lasting number (a content pack&#x27;s move: its number while the server runs).</td></tr>
-<tr id="move-name"><td class="sig"><code class="rs">fn name(&amp;self) -&gt; Result&lt;String&gt;</code><code class="java">String name()</code></td><td>Its name.</td></tr>
-<tr id="move-essence"><td class="sig"><code class="rs">fn essence(&amp;self) -&gt; Result&lt;Option&lt;<a href="api-species.html#essence">Essence</a>&gt;&gt;</code><code class="java">Optional&lt;<a href="api-species.html#essence">Essence</a>&gt; essence()</code></td><td>Its essence, or none for a plain move.</td></tr>
-<tr id="move-power"><td class="sig"><code class="rs">fn power(&amp;self) -&gt; Result&lt;i64&gt;</code><code class="java">long power()</code></td><td>How hard it hits (0 for a move that does not).</td></tr>
-<tr id="move-accuracy"><td class="sig"><code class="rs">fn accuracy(&amp;self) -&gt; Result&lt;i64&gt;</code><code class="java">long accuracy()</code></td><td>Its chance to land, in percent.</td></tr>
-<tr id="move-named"><td class="sig"><code class="rs">fn named(name: &amp;str) -&gt; Result&lt;Option&lt;<a href="api-species.html#move">Move</a>&gt;&gt;</code><code class="java">static Optional&lt;<a href="api-species.html#move">Move</a>&gt; named(String name)</code></td><td>A move by name (any case), or a content pack&#x27;s by its key (pack:name).</td></tr>
-</table>
+<p class="kind">A handle to something in the game. Once that thing is gone, its calls fail with <code>Gone</code>.</p>
+<div class="table"><table class="ref"><tr><th>Method</th><th>Description</th></tr>
+<tr id="move-id" data-name="Move.id"><td class="sig"><code class="rs">fn id(&amp;self) -&gt; Result&lt;i64&gt;</code><code class="java">long id()</code></td><td>Its lasting number (a content pack&#x27;s move: its number while the server runs).</td></tr>
+<tr id="move-name" data-name="Move.name"><td class="sig"><code class="rs">fn name(&amp;self) -&gt; Result&lt;String&gt;</code><code class="java">String name()</code></td><td>Its name.</td></tr>
+<tr id="move-essence" data-name="Move.essence"><td class="sig"><code class="rs">fn essence(&amp;self) -&gt; Result&lt;Option&lt;<a href="api-species.html#essence">Essence</a>&gt;&gt;</code><code class="java">Optional&lt;<a href="api-species.html#essence">Essence</a>&gt; essence()</code></td><td>Its essence, or none for a plain move.</td></tr>
+<tr id="move-power" data-name="Move.power"><td class="sig"><code class="rs">fn power(&amp;self) -&gt; Result&lt;i64&gt;</code><code class="java">long power()</code></td><td>How hard it hits (0 for a move that does not).</td></tr>
+<tr id="move-accuracy" data-name="Move.accuracy"><td class="sig"><code class="rs">fn accuracy(&amp;self) -&gt; Result&lt;i64&gt;</code><code class="java">long accuracy()</code></td><td>Its chance to land, in percent.</td></tr>
+<tr id="move-named" data-name="Move.named"><td class="sig"><code class="rs">fn named(name: &amp;str) -&gt; Result&lt;Option&lt;<a href="api-species.html#move">Move</a>&gt;&gt;</code><code class="java">static Optional&lt;<a href="api-species.html#move">Move</a>&gt; named(String name)</code></td><td>A move by name (any case), or a content pack&#x27;s by its key (pack:name).</td></tr>
+</table></div>
 <h2 id="evolution">Evolution</h2>
-<p class="kind">Plain data, copied: fields in both directions.</p>
 <p>What a species becomes.</p>
-<table class="ref"><tr><th>Field</th><th>Description</th></tr>
+<p class="kind">Plain data, copied between the server and the plugin.</p>
+<div class="table"><table class="ref"><tr><th>Field</th><th>Description</th></tr>
 <tr><td class="sig"><code class="rs">into: <a href="api-species.html">Species</a></code><code class="java"><a href="api-species.html">Species</a> into()</code></td><td>The species it becomes.</td></tr>
 <tr><td class="sig"><code class="rs">level: i64</code><code class="java">long level()</code></td><td>The level it may evolve at.</td></tr>
-</table>
+</table></div>
 <h2 id="learnedmove">LearnedMove</h2>
-<p class="kind">Plain data, copied: fields in both directions.</p>
 <p>A move a species learns.</p>
-<table class="ref"><tr><th>Field</th><th>Description</th></tr>
+<p class="kind">Plain data, copied between the server and the plugin.</p>
+<div class="table"><table class="ref"><tr><th>Field</th><th>Description</th></tr>
 <tr><td class="sig"><code class="rs">r#move: <a href="api-species.html#move">Move</a></code><code class="java"><a href="api-species.html#move">Move</a> move()</code></td><td>The move.</td></tr>
 <tr><td class="sig"><code class="rs">level: i64</code><code class="java">long level()</code></td><td>The level it is learned at.</td></tr>
-</table>
+</table></div>
 <h2 id="essence">Essence</h2>
-<p class="kind">One of a fixed set of values.</p>
 <p>One of the twelve essences: each strong against two and weak against two.</p>
-<table class="ref"><tr><th>Value</th><th>Meaning</th></tr>
+<p class="kind">One of a fixed set of values.</p>
+<div class="table"><table class="ref"><tr><th>Value</th><th>Meaning</th></tr>
 <tr><td class="sig"><code class="rs"><a href="api-species.html#essence">Essence</a>::Air</code><code class="java"><a href="api-species.html#essence">Essence</a>.AIR</code></td><td>Air.</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-species.html#essence">Essence</a>::Water</code><code class="java"><a href="api-species.html#essence">Essence</a>.WATER</code></td><td>Water.</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-species.html#essence">Essence</a>::Fire</code><code class="java"><a href="api-species.html#essence">Essence</a>.FIRE</code></td><td>Fire.</td></tr>
@@ -134,35 +136,35 @@
 <tr><td class="sig"><code class="rs"><a href="api-species.html#essence">Essence</a>::Shadow</code><code class="java"><a href="api-species.html#essence">Essence</a>.SHADOW</code></td><td>Shadow.</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-species.html#essence">Essence</a>::Plant</code><code class="java"><a href="api-species.html#essence">Essence</a>.PLANT</code></td><td>Plant.</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-species.html#essence">Essence</a>::Poison</code><code class="java"><a href="api-species.html#essence">Essence</a>.POISON</code></td><td>Poison.</td></tr>
-</table>
+</table></div>
 <h2 id="rarity">Rarity</h2>
-<p class="kind">One of a fixed set of values.</p>
 <p>How often a species appears.</p>
-<table class="ref"><tr><th>Value</th><th>Meaning</th></tr>
+<p class="kind">One of a fixed set of values.</p>
+<div class="table"><table class="ref"><tr><th>Value</th><th>Meaning</th></tr>
 <tr><td class="sig"><code class="rs"><a href="api-species.html#rarity">Rarity</a>::Common</code><code class="java"><a href="api-species.html#rarity">Rarity</a>.COMMON</code></td><td>Common.</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-species.html#rarity">Rarity</a>::Uncommon</code><code class="java"><a href="api-species.html#rarity">Rarity</a>.UNCOMMON</code></td><td>Uncommon.</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-species.html#rarity">Rarity</a>::Rare</code><code class="java"><a href="api-species.html#rarity">Rarity</a>.RARE</code></td><td>Rare.</td></tr>
-</table>
+</table></div>
 <h2 id="temperament">Temperament</h2>
-<p class="kind">One of a fixed set of values.</p>
 <p>How a species treats players.</p>
-<table class="ref"><tr><th>Value</th><th>Meaning</th></tr>
+<p class="kind">One of a fixed set of values.</p>
+<div class="table"><table class="ref"><tr><th>Value</th><th>Meaning</th></tr>
 <tr><td class="sig"><code class="rs"><a href="api-species.html#temperament">Temperament</a>::Friendly</code><code class="java"><a href="api-species.html#temperament">Temperament</a>.FRIENDLY</code></td><td>Never attacks.</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-species.html#temperament">Temperament</a>::Neutral</code><code class="java"><a href="api-species.html#temperament">Temperament</a>.NEUTRAL</code></td><td>Attacks when riled.</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-species.html#temperament">Temperament</a>::Aggressive</code><code class="java"><a href="api-species.html#temperament">Temperament</a>.AGGRESSIVE</code></td><td>Hunts players.</td></tr>
-</table>
+</table></div>
 <h2 id="locomotion">Locomotion</h2>
-<p class="kind">One of a fixed set of values.</p>
 <p>How a species moves.</p>
-<table class="ref"><tr><th>Value</th><th>Meaning</th></tr>
+<p class="kind">One of a fixed set of values.</p>
+<div class="table"><table class="ref"><tr><th>Value</th><th>Meaning</th></tr>
 <tr><td class="sig"><code class="rs"><a href="api-species.html#locomotion">Locomotion</a>::Walk</code><code class="java"><a href="api-species.html#locomotion">Locomotion</a>.WALK</code></td><td>On land.</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-species.html#locomotion">Locomotion</a>::Swim</code><code class="java"><a href="api-species.html#locomotion">Locomotion</a>.SWIM</code></td><td>Only in water.</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-species.html#locomotion">Locomotion</a>::Amphibious</code><code class="java"><a href="api-species.html#locomotion">Locomotion</a>.AMPHIBIOUS</code></td><td>On land and in water.</td></tr>
-</table>
+</table></div>
 <h2 id="habitat">Habitat</h2>
-<p class="kind">One of a fixed set of values.</p>
 <p>Where a species lives.</p>
-<table class="ref"><tr><th>Value</th><th>Meaning</th></tr>
+<p class="kind">One of a fixed set of values.</p>
+<div class="table"><table class="ref"><tr><th>Value</th><th>Meaning</th></tr>
 <tr><td class="sig"><code class="rs"><a href="api-species.html#habitat">Habitat</a>::Grass</code><code class="java"><a href="api-species.html#habitat">Habitat</a>.GRASS</code></td><td>Grassland.</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-species.html#habitat">Habitat</a>::Savanna</code><code class="java"><a href="api-species.html#habitat">Habitat</a>.SAVANNA</code></td><td>Savanna.</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-species.html#habitat">Habitat</a>::Mud</code><code class="java"><a href="api-species.html#habitat">Habitat</a>.MUD</code></td><td>Swamp and mud.</td></tr>
@@ -187,11 +189,11 @@
 <tr><td class="sig"><code class="rs"><a href="api-species.html#habitat">Habitat</a>::Reef</code><code class="java"><a href="api-species.html#habitat">Habitat</a>.REEF</code></td><td>Reefs.</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-species.html#habitat">Habitat</a>::OpenSea</code><code class="java"><a href="api-species.html#habitat">Habitat</a>.OPEN_SEA</code></td><td>Open sea.</td></tr>
 <tr><td class="sig"><code class="rs"><a href="api-species.html#habitat">Habitat</a>::Lake</code><code class="java"><a href="api-species.html#habitat">Habitat</a>.LAKE</code></td><td>Lakes.</td></tr>
-</table>
+</table></div>
 </main>
 <div class="pager"><a class="prev" href="api-creature.html">← Creature</a><a class="next" href="api-team.html">Team →</a></div>
 <footer>VoxelMon is made by K-Gaming Network. <a href="https://github.com/Karagra/voxelmon-server/releases">Downloads</a> · <a href="https://karagra.github.io/voxelmon-legal/">Privacy policy</a> · <a href="https://karagra.github.io/voxelmon-legal/terms-of-service.html">Terms of service</a></footer>
 </div>
-<script src="search.js?v=9fb854e4f3"></script>
+<script src="search.js?v=c3c60235a5"></script>
 </body>
 </html>

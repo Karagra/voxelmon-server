@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hud · VoxelMon Server</title>
-<link rel="stylesheet" href="style.css?v=c3c60235a5">
+<link rel="stylesheet" href="style.css?v=c8d02ed0f9">
 <script>try{document.documentElement.dataset.lang=localStorage.getItem("voxelmon-lang")||"rs"}catch(e){document.documentElement.dataset.lang="rs"}</script>
 </head>
 <body>
@@ -69,11 +69,11 @@
 <main>
 <h1>Hud</h1>
 
-<p class="lead">A small scoreboard by the player&#x27;s watch: a title and up to 12 lines, each with a value at its right and a bar under it; with boss bars and server tabs on the watch.</p>
-<p>A server has three places of its own in each player&#x27;s view, all drawn by their game from what the plugin says, so they cost the server nothing a frame and are sent only when they change.</p>
-<p>A HUD stands just below the player&#x27;s watch face, where they glance as at a watch, rather than fixed in their eyes (which is tiring in a headset): a title and up to 12 lines, numbered 0 to 11. Each line is text (at most 24 letters) with a value at its right (at most 12) in one colour, and may have a bar under it (<code>set_bar</code>, its fraction 0 to 1). A player is shown one HUD at a time: showing them another takes the first away.</p>
-<p>A <a href="api-hud.html#bossbar">BossBar</a> hangs above the player&#x27;s line of sight, in front of them, turning with them a moment behind: a title over a bar, for a boss&#x27;s health or an event&#x27;s countdown. A player is shown at most two.</p>
-<p>A server tab (<a href="api-player.html">Player</a> <code>set_wrist_tab</code>) puts a <a href="api-menu.html">Menu</a>&#x27;s first tab on the player&#x27;s watch beside its own pages, at most two a player: its first 24 elements, pressed as on the menu (the same <code>MenuPressed</code>, with tab 0). Changes to the menu show there at the end of the tick. Neither shows in a demo or when playing alone.</p>
+<p class="lead">A small scoreboard by the player&#x27;s watch, with a title and up to 12 lines. This page also covers boss bars and server tabs on the watch.</p>
+<p>Besides menus, a plugin can show three things in a player&#x27;s view. The player&#x27;s game draws all three from what the plugin describes, and each is sent only when it changes, so they cost the server nothing per frame.</p>
+<p>A HUD sits just below the player&#x27;s watch face, where they glance at it as they would a watch. (Text fixed in front of the eyes is tiring in a headset.) It has a title and up to 12 lines, numbered 0 to 11. Each line is text (at most 24 letters) with a value at its right (at most 12) in one colour, and can have a bar under it (<code>set_bar</code>, a fraction from 0 to 1). A player sees one HUD at a time, so showing them another takes the first away.</p>
+<p>A <a href="api-hud.html#bossbar">BossBar</a> hangs above the player&#x27;s line of sight and follows a moment behind as they turn. It is a title over a bar, for a boss&#x27;s health or an event&#x27;s countdown. A player sees two at most.</p>
+<p>A server tab (<a href="api-player.html">Player</a> <code>set_wrist_tab</code>) puts a <a href="api-menu.html">Menu</a>&#x27;s first tab on the player&#x27;s watch beside the watch&#x27;s own pages. A player can have two. The tab shows the menu&#x27;s first 24 elements, pressed as on the menu (the same <code>MenuPressed</code>, with tab 0), and changes to the menu show there at the end of the tick. Server tabs and HUDs do not show in the demo or in single-player.</p>
 <p>Letters outside plain ASCII show as <code>?</code>.</p>
 <p class="kind">A handle to something in the game. Once that thing is gone, its calls fail with <code>Gone</code>. You get one from <code>Hud.create(title)</code>; shown with <code>hud.show(player)</code>.</p>
 <h2 id="methods">Methods</h2>
@@ -103,6 +103,6 @@
 <div class="pager"><a class="prev" href="api-menu.html">← Menu</a><a class="next" href="api-world.html">World →</a></div>
 <footer>VoxelMon is made by K-Gaming Network. <a href="https://github.com/Karagra/voxelmon-server/releases">Downloads</a> · <a href="https://karagra.github.io/voxelmon-legal/">Privacy policy</a> · <a href="https://karagra.github.io/voxelmon-legal/terms-of-service.html">Terms of service</a></footer>
 </div>
-<script src="search.js?v=c3c60235a5"></script>
+<script src="search.js?v=c8d02ed0f9"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Writing a plugin · VoxelMon Server</title>
-<link rel="stylesheet" href="style.css?v=c3c60235a5">
+<link rel="stylesheet" href="style.css?v=c8d02ed0f9">
 <script>try{document.documentElement.dataset.lang=localStorage.getItem("voxelmon-lang")||"rs"}catch(e){document.documentElement.dataset.lang="rs"}</script>
 </head>
 <body>
@@ -175,7 +175,17 @@ cp hello.jar path/to/server/plugins/</code></pre>
 
 <h2 id="the-manifest">The manifest</h2>
 <p>Every plugin carries a <code>plugin.toml</code>:</p>
-<pre><code>id = "warps"                # unique, lowercase letters, digits and dashes
+<div class="rs"><pre><code>id = "warps"                # unique, lowercase letters, digits and dashes
+name = "Warps"
+version = "1.2.0"
+api = "1"                   # the API version it was built for
+authors = ["Karagra"]
+description = "Named places players can travel to."
+depends = []                # plugins that must load first
+soft_depends = ["economy"]  # used if present
+needs = ["files"]           # what it asks the server for (below)
+internet_hosts = []         # with the internet need: the hosts it may reach</code></pre></div>
+<div class="java"><pre><code>id = "warps"                # unique, lowercase letters, digits and dashes
 name = "Warps"
 version = "1.2.0"
 api = "1"                   # the API version it was built for
@@ -185,8 +195,7 @@ depends = []                # plugins that must load first
 soft_depends = ["economy"]  # used if present
 needs = ["files"]           # what it asks the server for (below)
 internet_hosts = []         # with the internet need: the hosts it may reach
-<span class="java">main = "com.example.warps.Warps"  # the main class
-</span></code></pre>
+main = "com.example.warps.Warps"  # the main class</code></pre></div>
 <h3 id="needs">Needs</h3>
 <div class="table"><table>
 <tr><th>Need</th><th>Allows</th></tr>
@@ -323,6 +332,6 @@ server.events().onMenuPressed(event -&gt; {
 <div class="pager"><a class="prev" href="plugins.html">← Overview</a><a class="next" href="content-packs.html">Content packs →</a></div>
 <footer>VoxelMon is made by K-Gaming Network. <a href="https://github.com/Karagra/voxelmon-server/releases">Downloads</a> · <a href="https://karagra.github.io/voxelmon-legal/">Privacy policy</a> · <a href="https://karagra.github.io/voxelmon-legal/terms-of-service.html">Terms of service</a></footer>
 </div>
-<script src="search.js?v=c3c60235a5"></script>
+<script src="search.js?v=c8d02ed0f9"></script>
 </body>
 </html>

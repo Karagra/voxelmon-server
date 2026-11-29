@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Menu · VoxelMon Server</title>
-<link rel="stylesheet" href="style.css?v=c3c60235a5">
+<link rel="stylesheet" href="style.css?v=c8d02ed0f9">
 <script>try{document.documentElement.dataset.lang=localStorage.getItem("voxelmon-lang")||"rs"}catch(e){document.documentElement.dataset.lang="rs"}</script>
 </head>
 <body>
@@ -71,10 +71,10 @@
 <h1>Menu</h1>
 
 <p class="lead">A panel a plugin shows: tabs down its left side, and in each tab text, buttons, item tiles, toggles, sliders and Voxelmon.</p>
-<p>A menu floats before the player in the game&#x27;s own panel style, and they point and press as on any panel. The plugin only describes it; the player&#x27;s game draws it, so no plugin code runs on the headset. Each press comes back as a <code>MenuPressed</code> event with the pressed element&#x27;s id, to the plugin that made the menu alone; the plugin decides what happens. A toggle&#x27;s or slider&#x27;s new value is kept and shown again by itself.</p>
-<p>Change a menu at any time: its viewers see the change at the end of the tick (<code>update</code> sends it at once). A player has one plugin menu open at a time: opening another closes theirs (<code>MenuClosed</code>). Walking about 3 blocks away from a floating menu, or fainting, closes it.</p>
-<p>A menu with an <code>anchor</code> stands at that place in the world and opens by itself for each player who comes within 3.5 blocks of it (across) with no menu open. One they close stays shut for them until they have been 6 blocks away.</p>
-<p>Limits, so every menu stays light on a headset: 8 tabs, 64 elements and 24 item tiles a tab; a title of 32 letters, a tab&#x27;s of 16, an element&#x27;s text of 48; ids of 64 bytes, each used once in its tab. Letters outside plain ASCII show as <code>?</code>.</p>
+<p>A menu floats in front of the player in the game&#x27;s own panel style, and they point and press as on any other panel. The plugin only describes the menu. The player&#x27;s game draws it, so no plugin code runs on the headset. Each press comes back as a <code>MenuPressed</code> event with the pressed element&#x27;s id, sent only to the plugin that made the menu, and the plugin decides what happens. A toggle or slider keeps and shows its new value without the plugin doing anything.</p>
+<p>A menu can be changed at any time. Players who have it open see the change at the end of the tick, or at once with <code>update</code>. A player has one plugin menu open at a time, so opening another closes the first (<code>MenuClosed</code>). Walking about 3 blocks away from a floating menu, or fainting, also closes it.</p>
+<p>A menu with an <code>anchor</code> stands at that place in the world and opens for any player who comes within 3.5 blocks of it (measured across the ground) with no menu open. If they close it, it stays shut for them until they have been 6 blocks away.</p>
+<p>The limits keep every menu light on a headset: 8 tabs, with 64 elements and 24 item tiles a tab. A title has 32 letters at most, a tab&#x27;s name 16 and an element&#x27;s text 48. Ids are 64 bytes at most, each used once in its tab. Letters outside plain ASCII show as <code>?</code>.</p>
 <p class="kind">A handle to something in the game. Once that thing is gone, its calls fail with <code>Gone</code>. You get one from <code>Menu.create(title)</code>; shown with <code>player.open_menu(menu)</code>.</p>
 <h2 id="methods">Methods</h2>
 <div class="table"><table class="ref"><tr><th>Method</th><th>Description</th></tr>
@@ -113,6 +113,6 @@
 <div class="pager"><a class="prev" href="api-messages.html">← Messages</a><a class="next" href="api-hud.html">Hud →</a></div>
 <footer>VoxelMon is made by K-Gaming Network. <a href="https://github.com/Karagra/voxelmon-server/releases">Downloads</a> · <a href="https://karagra.github.io/voxelmon-legal/">Privacy policy</a> · <a href="https://karagra.github.io/voxelmon-legal/terms-of-service.html">Terms of service</a></footer>
 </div>
-<script src="search.js?v=c3c60235a5"></script>
+<script src="search.js?v=c8d02ed0f9"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Player · VoxelMon Server</title>
-<link rel="stylesheet" href="style.css?v=c3c60235a5">
+<link rel="stylesheet" href="style.css?v=c8d02ed0f9">
 <script>try{document.documentElement.dataset.lang=localStorage.getItem("voxelmon-lang")||"rs"}catch(e){document.documentElement.dataset.lang="rs"}</script>
 </head>
 <body>
@@ -74,7 +74,7 @@
 <h1>Player</h1>
 
 <p class="lead">A player in the world: their body, health, bag, gear, coins, progress and team.</p>
-<p>A <code>Player</code> is someone in the world now. Their lasting <code>id</code> stays the same every time they join (it comes from their store account through Epic): keep that, not the <code>Player</code>, to remember someone. Once they leave, the <code>Player</code> is gone and its calls fail; what is kept of them is a <a href="api-player.html#playerprofile">PlayerProfile</a>.</p>
+<p>A <code>Player</code> is someone in the world right now. Their lasting <code>id</code> comes from their store account through Epic and is the same every time they join, so save the <code>id</code>, not the <code>Player</code>, to remember someone. Once they leave, the <code>Player</code> is gone and its calls fail. What the server keeps of them is a <a href="api-player.html#playerprofile">PlayerProfile</a>.</p>
 <p>Reading needs nothing. Changing a player&#x27;s bag, gear, coins, progress or team needs <code>player_data</code>.</p>
 <p class="kind">A handle to something in the game. Once that thing is gone, its calls fail with <code>Gone</code>. You get one from <code>server.players()</code>, <code>server.player(id)</code>, and events.</p>
 <h2 id="methods">Methods</h2>
@@ -171,6 +171,6 @@
 <div class="pager"><a class="prev" href="api-storage.html">← Storage</a><a class="next" href="api-bag.html">Bag →</a></div>
 <footer>VoxelMon is made by K-Gaming Network. <a href="https://github.com/Karagra/voxelmon-server/releases">Downloads</a> · <a href="https://karagra.github.io/voxelmon-legal/">Privacy policy</a> · <a href="https://karagra.github.io/voxelmon-legal/terms-of-service.html">Terms of service</a></footer>
 </div>
-<script src="search.js?v=c3c60235a5"></script>
+<script src="search.js?v=c8d02ed0f9"></script>
 </body>
 </html>

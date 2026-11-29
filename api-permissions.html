@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Permissions · VoxelMon Server</title>
-<link rel="stylesheet" href="style.css?v=c3c60235a5">
+<link rel="stylesheet" href="style.css?v=c8d02ed0f9">
 <script>try{document.documentElement.dataset.lang=localStorage.getItem("voxelmon-lang")||"rs"}catch(e){document.documentElement.dataset.lang="rs"}</script>
 </head>
 <body>
@@ -70,7 +70,7 @@
 <h1>Permissions</h1>
 
 <p class="lead">Who may do what: operators and permission names.</p>
-<p>A permission is a name such as <code>warps.set</code>. Operators, listed in server.toml (<code>operators</code>, by player ID), have every permission. Anything finer (groups, ranks) comes from a permission manager plugin offering the <code>permissions</code> service; <code>has</code> then asks it.</p>
+<p>A permission is a name such as <code>warps.set</code>. Operators have every permission. They are kept in the server&#x27;s <code>plugins/operators.txt</code>, one player ID a line, which the owner can edit and a plugin can change with <code>add_operator</code>. Anything finer, such as groups or ranks, comes from a permission manager plugin that offers the <code>permissions</code> service, and <code>has</code> then asks that plugin.</p>
 <p class="kind">You get one from <code>server.permissions()</code>.</p>
 <h2 id="methods">Methods</h2>
 <div class="table"><table class="ref"><tr><th>Method</th><th>Description</th></tr>
@@ -78,7 +78,7 @@
 <tr id="permissions-declare" data-name="Permissions.declare"><td class="sig"><code class="rs">fn declare(&amp;self, permission: &amp;str, default: <a href="api-permissions.html#permissiondefault">PermissionDefault</a>, description: &amp;str) -&gt; Result&lt;()&gt;</code><code class="java">void declare(String permission, <a href="api-permissions.html#permissiondefault">PermissionDefault</a> default_, String description)</code></td><td>Names a permission this plugin checks, so owners and managers can list it.</td></tr>
 <tr id="permissions-declared" data-name="Permissions.declared"><td class="sig"><code class="rs">fn declared(&amp;self) -&gt; Result&lt;Vec&lt;String&gt;&gt;</code><code class="java">List&lt;String&gt; declared()</code></td><td>Every permission every plugin declared.</td></tr>
 <tr id="permissions-is-operator" data-name="Permissions.is_operator"><td class="sig"><code class="rs">fn is_operator(&amp;self, id: <a href="api-types.html#playerid">PlayerId</a>) -&gt; Result&lt;bool&gt;</code><code class="java">boolean isOperator(String id)</code></td><td>Whether a player is an operator.</td></tr>
-<tr id="permissions-add-operator" data-name="Permissions.add_operator"><td class="sig"><code class="rs">fn add_operator(&amp;self, id: <a href="api-types.html#playerid">PlayerId</a>) -&gt; Result&lt;()&gt;</code><code class="java">void addOperator(String id)</code></td><td>Makes a player an operator (written to server.toml).</td></tr>
+<tr id="permissions-add-operator" data-name="Permissions.add_operator"><td class="sig"><code class="rs">fn add_operator(&amp;self, id: <a href="api-types.html#playerid">PlayerId</a>) -&gt; Result&lt;()&gt;</code><code class="java">void addOperator(String id)</code></td><td>Makes a player an operator (kept in <code>plugins/operators.txt</code>).</td></tr>
 <tr id="permissions-remove-operator" data-name="Permissions.remove_operator"><td class="sig"><code class="rs">fn remove_operator(&amp;self, id: <a href="api-types.html#playerid">PlayerId</a>) -&gt; Result&lt;()&gt;</code><code class="java">void removeOperator(String id)</code></td><td>Takes a player off the operators.</td></tr>
 </table></div>
 <h2 id="permissiondefault">PermissionDefault</h2>
@@ -93,6 +93,6 @@
 <div class="pager"><a class="prev" href="api-scheduler.html">← Scheduler</a><a class="next" href="api-storage.html">Storage →</a></div>
 <footer>VoxelMon is made by K-Gaming Network. <a href="https://github.com/Karagra/voxelmon-server/releases">Downloads</a> · <a href="https://karagra.github.io/voxelmon-legal/">Privacy policy</a> · <a href="https://karagra.github.io/voxelmon-legal/terms-of-service.html">Terms of service</a></footer>
 </div>
-<script src="search.js?v=c3c60235a5"></script>
+<script src="search.js?v=c8d02ed0f9"></script>
 </body>
 </html>

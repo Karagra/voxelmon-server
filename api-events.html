@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Events · VoxelMon Server</title>
-<link rel="stylesheet" href="style.css?v=c3c60235a5">
+<link rel="stylesheet" href="style.css?v=c8d02ed0f9">
 <script>try{document.documentElement.dataset.lang=localStorage.getItem("voxelmon-lang")||"rs"}catch(e){document.documentElement.dataset.lang="rs"}</script>
 </head>
 <body>
@@ -77,10 +77,10 @@
 <main>
 <h1>Events</h1>
 <p class="lead">Everything a plugin can react to. Some events come before something happens and can stop it; the rest say it has happened.</p>
-<p>A plugin listens by giving a handler for the event, usually in <code>enable</code>: in Rust <code>server.events().on_player_joined(|event| ...)</code>, in Java <code>server.events().onPlayerJoined(event -&gt; ...)</code>. Events come on the server&#x27;s tick, in the order the plugins loaded.</p>
-<p>An event that can be stopped is sent before the thing happens, and its name says so (for example <code>BlockBreaking</code>); calling <code>stop()</code> on it means it does not happen, and the player&#x27;s game puts back what it showed. Fields marked changeable can be changed by a listener before it happens (the damage taken, the loot dropped). The event after it (<code>BlockBroken</code>) says it did happen, and cannot be stopped.</p>
+<p>A plugin listens by giving a handler for an event, usually in <code>enable</code>. In Rust that is <code>server.events().on_player_joined(|event| ...)</code>, in Java <code>server.events().onPlayerJoined(event -&gt; ...)</code>. Events arrive on the server&#x27;s tick, and plugins hear each one in the order they loaded.</p>
+<p>An event that can be stopped is sent before the thing happens, and its name says so (<code>BlockBreaking</code>). Calling <code>stop()</code> on it means the thing does not happen, and the player&#x27;s game puts back whatever it had already shown. A listener can also change the fields marked changeable, such as the damage taken or the loot dropped. The event that follows (<code>BlockBroken</code>) says it did happen and cannot be stopped.</p>
 <h2 id="listening">Listening</h2>
-<p>A plugin listens in <code>enable</code>; a handler gets the event, can read every field and, where the event allows, stop it or change the fields marked <span class="need">changeable</span>. Handlers run in the order plugins loaded, each seeing the last one's changes.</p>
+<p>A handler can read every field of its event. Fields it may change are marked <span class="need">changeable</span> below, and each handler sees the changes the one before it made. This one stops blocks being broken below Y 0:</p>
 <pre class="rs"><code>server.events().on_block_breaking(|event| {
     if event.block.at.y &lt; 0 {
         event.stop();
@@ -101,7 +101,7 @@
 <tr><td><a href="#playermovedblock"><code>PlayerMovedBlock</code></a></td><td>A player&#x27;s feet moved into another block. Sent once a block, not every tick.</td><td></td></tr>
 <tr><td><a href="#playerenteredregion"><code>PlayerEnteredRegion</code></a></td><td>A player walked into a <a href="api-region.html">Region</a> a plugin made.</td><td></td></tr>
 <tr><td><a href="#playerleftregion"><code>PlayerLeftRegion</code></a></td><td>A player walked out of a <a href="api-region.html">Region</a>.</td><td></td></tr>
-<tr><td><a href="#playerenteredtown"><code>PlayerEnteredTown</code></a></td><td>A player came into a town (looked at four times a second).</td><td></td></tr>
+<tr><td><a href="#playerenteredtown"><code>PlayerEnteredTown</code></a></td><td>A player came into a town (checked four times a second).</td><td></td></tr>
 <tr><td><a href="#playerentereddungeon"><code>PlayerEnteredDungeon</code></a></td><td>A player went down into a dungeon (when its banner shows).</td><td></td></tr>
 <tr><td><a href="#playerate"><code>PlayerAte</code></a></td><td>A player ate or drank something.</td><td>Yes</td></tr>
 <tr><td><a href="#playerrested"><code>PlayerRested</code></a></td><td>A player sitting by a campfire was healed a step.</td><td></td></tr>
@@ -112,9 +112,9 @@
 <tr><td><a href="#blockbroken"><code>BlockBroken</code></a></td><td>A block was broken by a player.</td><td></td></tr>
 <tr><td><a href="#blockplacing"><code>BlockPlacing</code></a></td><td>A player is about to place a block.</td><td>Yes</td></tr>
 <tr><td><a href="#blockplaced"><code>BlockPlaced</code></a></td><td>A player placed a block.</td><td></td></tr>
-<tr><td><a href="#blockchanged"><code>BlockChanged</code></a></td><td>Any block changed that the world keeps, by anyone or anything: a player, water or lava flowing, sand falling, a plant growing, a plugin. Changes the world does not keep (a trap&#x27;s spikes, falling snow, a boss room&#x27;s lights) are not told.</td><td></td></tr>
+<tr><td><a href="#blockchanged"><code>BlockChanged</code></a></td><td>Any block changed that the world keeps, by anyone or anything: a player, water or lava flowing, sand falling, a plant growing, a plugin. Changes the world does not keep (a trap&#x27;s spikes, falling snow, a boss room&#x27;s lights) do not send it.</td><td></td></tr>
 <tr><td><a href="#objectplacing"><code>ObjectPlacing</code></a></td><td>A player is about to place an object: furniture, a station, a chest, a bed, a door.</td><td>Yes</td></tr>
-<tr><td><a href="#objectremoved"><code>ObjectRemoved</code></a></td><td>A placed object was taken down whole and dropped as an item (a server object made from a content pack&#x27;s model drops nothing): broken by a player, or fallen with what held it up. One a plugin takes away without a drop is not told.</td><td></td></tr>
+<tr><td><a href="#objectremoved"><code>ObjectRemoved</code></a></td><td>A placed object was taken down whole and dropped as an item (a server object made from a content pack&#x27;s model drops nothing): broken by a player, or fallen with what held it up. An object a plugin removes without a drop does not send it.</td><td></td></tr>
 <tr><td><a href="#containeropening"><code>ContainerOpening</code></a></td><td>A player is opening a chest, barrel or other container.</td><td>Yes</td></tr>
 <tr><td><a href="#doorused"><code>DoorUsed</code></a></td><td>A player opened or shut a door or gate.</td><td>Yes</td></tr>
 </table></div>
@@ -122,18 +122,18 @@
 <div class="table"><table class="ref"><tr><th>Event</th><th>When</th><th>Can stop</th></tr>
 <tr><td><a href="#itempickingup"><code>ItemPickingUp</code></a></td><td>A player is taking up a loose item.</td><td>Yes</td></tr>
 <tr><td><a href="#itemdropped"><code>ItemDropped</code></a></td><td>A player let go of or threw an item.</td><td></td></tr>
-<tr><td><a href="#itemcrafting"><code>ItemCrafting</code></a></td><td>A finished piece is about to be taken off its station, the moment the craft is the taker&#x27;s: a workbench&#x27;s output, an anvil&#x27;s or fletching bench&#x27;s piece, a forge&#x27;s ingot (by hand or tongs), food cooked on a campfire&#x27;s rim. A brew bottled from a cauldron or a meal ladled from a pot is not asked yet.</td><td>Yes</td></tr>
+<tr><td><a href="#itemcrafting"><code>ItemCrafting</code></a></td><td>A finished piece is about to be taken off its station, the moment the craft is the taker&#x27;s: a workbench&#x27;s output, an anvil&#x27;s or fletching bench&#x27;s piece, a forge&#x27;s ingot (by hand or tongs), food cooked on a campfire&#x27;s rim. A brew bottled from a cauldron or a meal ladled from a pot does not send it yet.</td><td>Yes</td></tr>
 <tr><td><a href="#itemcrafted"><code>ItemCrafted</code></a></td><td>A finished piece was taken off its station (after <code>ItemCrafting</code>).</td><td></td></tr>
-<tr><td><a href="#fishcaught"><code>FishCaught</code></a></td><td>A player landed a catch with a rod (a fish a trident spears is not told yet). A fish is told before it lands, so its item can be changed; a hooked Voxelmon once it has landed.</td><td></td></tr>
-<tr><td><a href="#lootrolled"><code>LootRolled</code></a></td><td>Loot was chosen: a supply cache or a dungeon&#x27;s cache broken, a chest filled as its town, dungeon or cave find is furnished, a wild Voxelmon&#x27;s drops beaten in the world or in a battle (at most two stacks a beaten foe in a battle). Content packs&#x27; loot rules are added before plugins see it. A fishing catch is <code>FishCaught</code>&#x27;s.</td><td></td></tr>
+<tr><td><a href="#fishcaught"><code>FishCaught</code></a></td><td>A player landed a catch with a rod. A fish sends this before it lands, so its item can be changed, and a hooked Voxelmon sends it once it has landed. A fish speared with a trident does not send it yet.</td><td></td></tr>
+<tr><td><a href="#lootrolled"><code>LootRolled</code></a></td><td>Loot was chosen: a supply cache or a dungeon&#x27;s cache broken, a chest filled as its town, dungeon or cave find is furnished, a wild Voxelmon&#x27;s drops beaten in the world or in a battle (at most two stacks a beaten foe in a battle). Content packs&#x27; loot rules are added before plugins see it. A fishing catch sends <code>FishCaught</code> instead.</td><td></td></tr>
 </table></div>
 <h2 id="voxelmon">Voxelmon</h2>
 <div class="table"><table class="ref"><tr><th>Event</th><th>When</th><th>Can stop</th></tr>
-<tr><td><a href="#creaturespawning"><code>CreatureSpawning</code></a></td><td>A wild Voxelmon is about to appear, from the wild, a dungeon or a hive (asked the tick it is raised, before any player sees it). A den&#x27;s pack, a hooked Voxelmon, a guardian or a plugin&#x27;s own are not asked yet. A content pack&#x27;s spawn rule changes a wild one&#x27;s species and level before plugins see it.</td><td>Yes</td></tr>
+<tr><td><a href="#creaturespawning"><code>CreatureSpawning</code></a></td><td>A wild Voxelmon is about to appear, from the wild, a dungeon or a hive. It is sent on the tick the creature is made, before any player sees it. A den&#x27;s pack, a hooked Voxelmon, a guardian and a plugin&#x27;s own spawns do not send it yet. A content pack&#x27;s spawn rule changes a wild one&#x27;s species and level before plugins see it.</td><td>Yes</td></tr>
 <tr><td><a href="#creaturespawned"><code>CreatureSpawned</code></a></td><td>A wild Voxelmon appeared.</td><td></td></tr>
-<tr><td><a href="#creaturedamaging"><code>CreatureDamaging</code></a></td><td>A wild Voxelmon is about to be hurt in the world: by a player&#x27;s blow, arrow or trident, a burn, a falling spike. Harm in a turn-based battle and a companion&#x27;s blows in an action world are not asked yet.</td><td>Yes</td></tr>
-<tr><td><a href="#creaturebeaten"><code>CreatureBeaten</code></a></td><td>A wild Voxelmon was beaten: in a turn-based battle, or in the world by a player&#x27;s blow. One a companion knocks out in an action world is not told yet.</td><td></td></tr>
-<tr><td><a href="#captureattempt"><code>CaptureAttempt</code></a></td><td>A cube thrown in the world is about to try to catch a Voxelmon (a cube used in a turn-based battle is not asked yet).</td><td>Yes</td></tr>
+<tr><td><a href="#creaturedamaging"><code>CreatureDamaging</code></a></td><td>A wild Voxelmon is about to be hurt in the world: by a player&#x27;s blow, arrow or trident, a burn, a falling spike. Harm in a turn-based battle and a companion&#x27;s blows in an action world do not send it yet.</td><td>Yes</td></tr>
+<tr><td><a href="#creaturebeaten"><code>CreatureBeaten</code></a></td><td>A wild Voxelmon was beaten: in a turn-based battle, or in the world by a player&#x27;s blow. One knocked out by a companion in an action world does not send it yet.</td><td></td></tr>
+<tr><td><a href="#captureattempt"><code>CaptureAttempt</code></a></td><td>A cube thrown in the world is about to try to catch a Voxelmon. A cube used in a turn-based battle does not send it yet.</td><td>Yes</td></tr>
 <tr><td><a href="#creaturecaptured"><code>CreatureCaptured</code></a></td><td>A Voxelmon was caught.</td><td></td></tr>
 <tr><td><a href="#creaturelevelledup"><code>CreatureLevelledUp</code></a></td><td>A player&#x27;s Voxelmon reached a new level.</td><td></td></tr>
 <tr><td><a href="#creatureevolving"><code>CreatureEvolving</code></a></td><td>A player&#x27;s Voxelmon is about to evolve.</td><td>Yes</td></tr>
@@ -147,21 +147,21 @@
 <tr><td><a href="#battlestarting"><code>BattleStarting</code></a></td><td>A turn-based battle is about to begin, against a wild Voxelmon or a trainer.</td><td>Yes</td></tr>
 <tr><td><a href="#battlestarted"><code>BattleStarted</code></a></td><td>A battle began.</td><td></td></tr>
 <tr><td><a href="#battleturn"><code>BattleTurn</code></a></td><td>A battle&#x27;s turn was decided.</td><td></td></tr>
-<tr><td><a href="#battleended"><code>BattleEnded</code></a></td><td>A battle ended: told as its result is decided (before its last turn&#x27;s <code>BattleTurn</code>), or as it is called off.</td><td></td></tr>
+<tr><td><a href="#battleended"><code>BattleEnded</code></a></td><td>A battle ended. It is sent when the result is decided (before the last turn&#x27;s <code>BattleTurn</code>) or when the battle is called off.</td><td></td></tr>
 </table></div>
 <h2 id="progress">Progress</h2>
 <div class="table"><table class="ref"><tr><th>Event</th><th>When</th><th>Can stop</th></tr>
 <tr><td><a href="#professionlevelledup"><code>ProfessionLevelledUp</code></a></td><td>A player reached a new level in a profession.</td><td></td></tr>
 <tr><td><a href="#coinschanged"><code>CoinsChanged</code></a></td><td>A player&#x27;s coins changed.</td><td></td></tr>
 <tr><td><a href="#townfreed"><code>TownFreed</code></a></td><td>A town&#x27;s Voxelord was beaten and the town freed.</td><td></td></tr>
-<tr><td><a href="#dungeonbeaten"><code>DungeonBeaten</code></a></td><td>A dungeon&#x27;s guardian was beaten (noticed by the server&#x27;s structures pass, which runs round every player); <code>players</code> are those standing over the dungeon then.</td><td></td></tr>
+<tr><td><a href="#dungeonbeaten"><code>DungeonBeaten</code></a></td><td>A dungeon&#x27;s guardian was beaten. <code>players</code> are those standing over the dungeon at that moment.</td><td></td></tr>
 <tr><td><a href="#dungeonreset"><code>DungeonReset</code></a></td><td>A beaten dungeon reset: at the first dawn a full day after its guardian fell, with no player inside, its chests refilled and its guardian will return; or through <code>Dungeon.reset</code>.</td><td></td></tr>
 </table></div>
 <h2 id="world">World</h2>
 <div class="table"><table class="ref"><tr><th>Event</th><th>When</th><th>Can stop</th></tr>
 <tr><td><a href="#daystarted"><code>DayStarted</code></a></td><td>Dawn: a new day began.</td><td></td></tr>
 <tr><td><a href="#nightstarted"><code>NightStarted</code></a></td><td>Dusk: night began.</td><td></td></tr>
-<tr><td><a href="#weatherchanged"><code>WeatherChanged</code></a></td><td>What falls changed: its kind or its strength (<code>World.weather</code>), as a spell begins or ends or a plugin holds a weather.</td><td></td></tr>
+<tr><td><a href="#weatherchanged"><code>WeatherChanged</code></a></td><td>The weather changed in kind or strength (<code>World.weather</code>), because a spell of weather began or ended or a plugin set it.</td><td></td></tr>
 <tr><td><a href="#worldsaved"><code>WorldSaved</code></a></td><td>The world was saved.</td><td></td></tr>
 </table></div>
 <h2 id="menus">Menus</h2>
@@ -242,7 +242,7 @@
 </table></div>
 <h3 id="playerenteredtown"><code>PlayerEnteredTown</code></h3>
 <p><code class="rs">server.events().on_player_entered_town(|event: &amp; <a href="api-events.html#playerenteredtown">PlayerEnteredTown</a>| ...)</code><code class="java">server.events().onPlayerEnteredTown((<a href="api-events.html#playerenteredtown">PlayerEnteredTown</a> event) -&gt; ...)</code></p>
-<p>A player came into a town (looked at four times a second).</p>
+<p>A player came into a town (checked four times a second).</p>
 <div class="table"><table class="ref"><tr><th>Field</th><th>Description</th></tr>
 <tr><td class="sig"><code class="rs">event.player: <a href="api-player.html">Player</a></code><code class="java"><a href="api-player.html">Player</a> event.player()</code></td><td>Who entered.</td></tr>
 <tr><td class="sig"><code class="rs">event.town: <a href="api-town.html">Town</a></code><code class="java"><a href="api-town.html">Town</a> event.town()</code></td><td>The town.</td></tr>
@@ -304,7 +304,7 @@
 </table></div>
 <h3 id="blockchanged"><code>BlockChanged</code></h3>
 <p><code class="rs">server.events().on_block_changed(|event: &amp; <a href="api-events.html#blockchanged">BlockChanged</a>| ...)</code><code class="java">server.events().onBlockChanged((<a href="api-events.html#blockchanged">BlockChanged</a> event) -&gt; ...)</code></p>
-<p>Any block changed that the world keeps, by anyone or anything: a player, water or lava flowing, sand falling, a plant growing, a plugin. Changes the world does not keep (a trap&#x27;s spikes, falling snow, a boss room&#x27;s lights) are not told.</p>
+<p>Any block changed that the world keeps, by anyone or anything: a player, water or lava flowing, sand falling, a plant growing, a plugin. Changes the world does not keep (a trap&#x27;s spikes, falling snow, a boss room&#x27;s lights) do not send it.</p>
 <div class="table"><table class="ref"><tr><th>Field</th><th>Description</th></tr>
 <tr><td class="sig"><code class="rs">event.at: <a href="api-types.html#blockpos">BlockPos</a></code><code class="java"><a href="api-types.html#blockpos">BlockPos</a> event.at()</code></td><td>Where.</td></tr>
 <tr><td class="sig"><code class="rs">event.before: <a href="api-block.html#blocktype">BlockType</a></code><code class="java"><a href="api-block.html#blocktype">BlockType</a> event.before()</code></td><td>What it was.</td></tr>
@@ -321,7 +321,7 @@
 </table></div>
 <h3 id="objectremoved"><code>ObjectRemoved</code></h3>
 <p><code class="rs">server.events().on_object_removed(|event: &amp; <a href="api-events.html#objectremoved">ObjectRemoved</a>| ...)</code><code class="java">server.events().onObjectRemoved((<a href="api-events.html#objectremoved">ObjectRemoved</a> event) -&gt; ...)</code></p>
-<p>A placed object was taken down whole and dropped as an item (a server object made from a content pack&#x27;s model drops nothing): broken by a player, or fallen with what held it up. One a plugin takes away without a drop is not told.</p>
+<p>A placed object was taken down whole and dropped as an item (a server object made from a content pack&#x27;s model drops nothing): broken by a player, or fallen with what held it up. An object a plugin removes without a drop does not send it.</p>
 <div class="table"><table class="ref"><tr><th>Field</th><th>Description</th></tr>
 <tr><td class="sig"><code class="rs">event.player: Option&lt;<a href="api-player.html">Player</a>&gt;</code><code class="java">Optional&lt;<a href="api-player.html">Player</a>&gt; event.player()</code></td><td>Who took it down, if a player did.</td></tr>
 <tr><td class="sig"><code class="rs">event.object: <a href="api-placedobject.html">PlacedObject</a></code><code class="java"><a href="api-placedobject.html">PlacedObject</a> event.object()</code></td><td>What it was (gone now: its handle reads nothing).</td></tr>
@@ -360,7 +360,7 @@
 </table></div>
 <h3 id="itemcrafting"><code>ItemCrafting</code></h3>
 <p><code class="rs">server.events().on_item_crafting(|event: &amp;mut <a href="api-events.html#itemcrafting">ItemCrafting</a>| ...)</code><code class="java">server.events().onItemCrafting((<a href="api-events.html#itemcrafting">ItemCrafting</a> event) -&gt; ...)</code></p>
-<p>A finished piece is about to be taken off its station, the moment the craft is the taker&#x27;s: a workbench&#x27;s output, an anvil&#x27;s or fletching bench&#x27;s piece, a forge&#x27;s ingot (by hand or tongs), food cooked on a campfire&#x27;s rim. A brew bottled from a cauldron or a meal ladled from a pot is not asked yet.</p>
+<p>A finished piece is about to be taken off its station, the moment the craft is the taker&#x27;s: a workbench&#x27;s output, an anvil&#x27;s or fletching bench&#x27;s piece, a forge&#x27;s ingot (by hand or tongs), food cooked on a campfire&#x27;s rim. A brew bottled from a cauldron or a meal ladled from a pot does not send it yet.</p>
 <p><strong>Can be stopped:</strong> the piece stays on its station.</p>
 <div class="table"><table class="ref"><tr><th>Field</th><th>Description</th></tr>
 <tr><td class="sig"><code class="rs">event.player: Option&lt;<a href="api-player.html">Player</a>&gt;</code><code class="java">Optional&lt;<a href="api-player.html">Player</a>&gt; event.player()</code></td><td>Who is taking it.</td></tr>
@@ -377,7 +377,7 @@
 </table></div>
 <h3 id="fishcaught"><code>FishCaught</code></h3>
 <p><code class="rs">server.events().on_fish_caught(|event: &amp;mut <a href="api-events.html#fishcaught">FishCaught</a>| ...)</code><code class="java">server.events().onFishCaught((<a href="api-events.html#fishcaught">FishCaught</a> event) -&gt; ...)</code></p>
-<p>A player landed a catch with a rod (a fish a trident spears is not told yet). A fish is told before it lands, so its item can be changed; a hooked Voxelmon once it has landed.</p>
+<p>A player landed a catch with a rod. A fish sends this before it lands, so its item can be changed, and a hooked Voxelmon sends it once it has landed. A fish speared with a trident does not send it yet.</p>
 <div class="table"><table class="ref"><tr><th>Field</th><th>Description</th></tr>
 <tr><td class="sig"><code class="rs">event.player: <a href="api-player.html">Player</a></code><code class="java"><a href="api-player.html">Player</a> event.player()</code></td><td>Who caught it.</td></tr>
 <tr><td class="sig"><code class="rs">event.item: Option&lt;<a href="api-itemstack.html">ItemStack</a>&gt;</code><code class="java">Optional&lt;<a href="api-itemstack.html">ItemStack</a>&gt; event.item() / event.setItem(...)</code> <span class="need">changeable</span></td><td>The item caught, if not a Voxelmon (one of it lands; none lands nothing).</td></tr>
@@ -385,7 +385,7 @@
 </table></div>
 <h3 id="lootrolled"><code>LootRolled</code></h3>
 <p><code class="rs">server.events().on_loot_rolled(|event: &amp;mut <a href="api-events.html#lootrolled">LootRolled</a>| ...)</code><code class="java">server.events().onLootRolled((<a href="api-events.html#lootrolled">LootRolled</a> event) -&gt; ...)</code></p>
-<p>Loot was chosen: a supply cache or a dungeon&#x27;s cache broken, a chest filled as its town, dungeon or cave find is furnished, a wild Voxelmon&#x27;s drops beaten in the world or in a battle (at most two stacks a beaten foe in a battle). Content packs&#x27; loot rules are added before plugins see it. A fishing catch is <code>FishCaught</code>&#x27;s.</p>
+<p>Loot was chosen: a supply cache or a dungeon&#x27;s cache broken, a chest filled as its town, dungeon or cave find is furnished, a wild Voxelmon&#x27;s drops beaten in the world or in a battle (at most two stacks a beaten foe in a battle). Content packs&#x27; loot rules are added before plugins see it. A fishing catch sends <code>FishCaught</code> instead.</p>
 <div class="table"><table class="ref"><tr><th>Field</th><th>Description</th></tr>
 <tr><td class="sig"><code class="rs">event.source: <a href="api-types.html#lootsource">LootSource</a></code><code class="java"><a href="api-types.html#lootsource">LootSource</a> event.source()</code></td><td>What it is for.</td></tr>
 <tr><td class="sig"><code class="rs">event.player: Option&lt;<a href="api-player.html">Player</a>&gt;</code><code class="java">Optional&lt;<a href="api-player.html">Player</a>&gt; event.player()</code></td><td>Who it is for, if anyone.</td></tr>
@@ -393,7 +393,7 @@
 </table></div>
 <h3 id="creaturespawning"><code>CreatureSpawning</code></h3>
 <p><code class="rs">server.events().on_creature_spawning(|event: &amp;mut <a href="api-events.html#creaturespawning">CreatureSpawning</a>| ...)</code><code class="java">server.events().onCreatureSpawning((<a href="api-events.html#creaturespawning">CreatureSpawning</a> event) -&gt; ...)</code></p>
-<p>A wild Voxelmon is about to appear, from the wild, a dungeon or a hive (asked the tick it is raised, before any player sees it). A den&#x27;s pack, a hooked Voxelmon, a guardian or a plugin&#x27;s own are not asked yet. A content pack&#x27;s spawn rule changes a wild one&#x27;s species and level before plugins see it.</p>
+<p>A wild Voxelmon is about to appear, from the wild, a dungeon or a hive. It is sent on the tick the creature is made, before any player sees it. A den&#x27;s pack, a hooked Voxelmon, a guardian and a plugin&#x27;s own spawns do not send it yet. A content pack&#x27;s spawn rule changes a wild one&#x27;s species and level before plugins see it.</p>
 <p><strong>Can be stopped:</strong> it does not appear.</p>
 <div class="table"><table class="ref"><tr><th>Field</th><th>Description</th></tr>
 <tr><td class="sig"><code class="rs">event.species: <a href="api-species.html">Species</a></code><code class="java"><a href="api-species.html">Species</a> event.species() / event.setSpecies(...)</code> <span class="need">changeable</span></td><td>Its species.</td></tr>
@@ -409,7 +409,7 @@
 </table></div>
 <h3 id="creaturedamaging"><code>CreatureDamaging</code></h3>
 <p><code class="rs">server.events().on_creature_damaging(|event: &amp;mut <a href="api-events.html#creaturedamaging">CreatureDamaging</a>| ...)</code><code class="java">server.events().onCreatureDamaging((<a href="api-events.html#creaturedamaging">CreatureDamaging</a> event) -&gt; ...)</code></p>
-<p>A wild Voxelmon is about to be hurt in the world: by a player&#x27;s blow, arrow or trident, a burn, a falling spike. Harm in a turn-based battle and a companion&#x27;s blows in an action world are not asked yet.</p>
+<p>A wild Voxelmon is about to be hurt in the world: by a player&#x27;s blow, arrow or trident, a burn, a falling spike. Harm in a turn-based battle and a companion&#x27;s blows in an action world do not send it yet.</p>
 <p><strong>Can be stopped:</strong> it takes no harm.</p>
 <div class="table"><table class="ref"><tr><th>Field</th><th>Description</th></tr>
 <tr><td class="sig"><code class="rs">event.creature: <a href="api-creature.html">Creature</a></code><code class="java"><a href="api-creature.html">Creature</a> event.creature()</code></td><td>Who is hurt.</td></tr>
@@ -418,7 +418,7 @@
 </table></div>
 <h3 id="creaturebeaten"><code>CreatureBeaten</code></h3>
 <p><code class="rs">server.events().on_creature_beaten(|event: &amp;mut <a href="api-events.html#creaturebeaten">CreatureBeaten</a>| ...)</code><code class="java">server.events().onCreatureBeaten((<a href="api-events.html#creaturebeaten">CreatureBeaten</a> event) -&gt; ...)</code></p>
-<p>A wild Voxelmon was beaten: in a turn-based battle, or in the world by a player&#x27;s blow. One a companion knocks out in an action world is not told yet.</p>
+<p>A wild Voxelmon was beaten: in a turn-based battle, or in the world by a player&#x27;s blow. One knocked out by a companion in an action world does not send it yet.</p>
 <div class="table"><table class="ref"><tr><th>Field</th><th>Description</th></tr>
 <tr><td class="sig"><code class="rs">event.creature: <a href="api-creature.html">Creature</a></code><code class="java"><a href="api-creature.html">Creature</a> event.creature()</code></td><td>The creature: readable during this event in a battle; one beaten in the world has already left it.</td></tr>
 <tr><td class="sig"><code class="rs">event.player: Option&lt;<a href="api-player.html">Player</a>&gt;</code><code class="java">Optional&lt;<a href="api-player.html">Player</a>&gt; event.player()</code></td><td>Who beat it.</td></tr>
@@ -426,7 +426,7 @@
 </table></div>
 <h3 id="captureattempt"><code>CaptureAttempt</code></h3>
 <p><code class="rs">server.events().on_capture_attempt(|event: &amp;mut <a href="api-events.html#captureattempt">CaptureAttempt</a>| ...)</code><code class="java">server.events().onCaptureAttempt((<a href="api-events.html#captureattempt">CaptureAttempt</a> event) -&gt; ...)</code></p>
-<p>A cube thrown in the world is about to try to catch a Voxelmon (a cube used in a turn-based battle is not asked yet).</p>
+<p>A cube thrown in the world is about to try to catch a Voxelmon. A cube used in a turn-based battle does not send it yet.</p>
 <p><strong>Can be stopped:</strong> the cube bounces off.</p>
 <div class="table"><table class="ref"><tr><th>Field</th><th>Description</th></tr>
 <tr><td class="sig"><code class="rs">event.player: <a href="api-player.html">Player</a></code><code class="java"><a href="api-player.html">Player</a> event.player()</code></td><td>Who threw it.</td></tr>
@@ -507,7 +507,7 @@
 </table></div>
 <h3 id="battleended"><code>BattleEnded</code></h3>
 <p><code class="rs">server.events().on_battle_ended(|event: &amp;mut <a href="api-events.html#battleended">BattleEnded</a>| ...)</code><code class="java">server.events().onBattleEnded((<a href="api-events.html#battleended">BattleEnded</a> event) -&gt; ...)</code></p>
-<p>A battle ended: told as its result is decided (before its last turn&#x27;s <code>BattleTurn</code>), or as it is called off.</p>
+<p>A battle ended. It is sent when the result is decided (before the last turn&#x27;s <code>BattleTurn</code>) or when the battle is called off.</p>
 <div class="table"><table class="ref"><tr><th>Field</th><th>Description</th></tr>
 <tr><td class="sig"><code class="rs">event.battle: <a href="api-battle.html">Battle</a></code><code class="java"><a href="api-battle.html">Battle</a> event.battle()</code></td><td>The battle (no longer readable: it has ended).</td></tr>
 <tr><td class="sig"><code class="rs">event.result: <a href="api-battle.html#battleresult">BattleResult</a></code><code class="java"><a href="api-battle.html#battleresult">BattleResult</a> event.result()</code></td><td>Won, lost, fled, caught or cancelled.</td></tr>
@@ -538,7 +538,7 @@
 </table></div>
 <h3 id="dungeonbeaten"><code>DungeonBeaten</code></h3>
 <p><code class="rs">server.events().on_dungeon_beaten(|event: &amp; <a href="api-events.html#dungeonbeaten">DungeonBeaten</a>| ...)</code><code class="java">server.events().onDungeonBeaten((<a href="api-events.html#dungeonbeaten">DungeonBeaten</a> event) -&gt; ...)</code></p>
-<p>A dungeon&#x27;s guardian was beaten (noticed by the server&#x27;s structures pass, which runs round every player); <code>players</code> are those standing over the dungeon then.</p>
+<p>A dungeon&#x27;s guardian was beaten. <code>players</code> are those standing over the dungeon at that moment.</p>
 <div class="table"><table class="ref"><tr><th>Field</th><th>Description</th></tr>
 <tr><td class="sig"><code class="rs">event.dungeon: <a href="api-dungeon.html">Dungeon</a></code><code class="java"><a href="api-dungeon.html">Dungeon</a> event.dungeon()</code></td><td>The dungeon.</td></tr>
 <tr><td class="sig"><code class="rs">event.players: Vec&lt;<a href="api-player.html">Player</a>&gt;</code><code class="java">List&lt;<a href="api-player.html">Player</a>&gt; event.players()</code></td><td>Who took part.</td></tr>
@@ -563,7 +563,7 @@
 </table></div>
 <h3 id="weatherchanged"><code>WeatherChanged</code></h3>
 <p><code class="rs">server.events().on_weather_changed(|event: &amp; <a href="api-events.html#weatherchanged">WeatherChanged</a>| ...)</code><code class="java">server.events().onWeatherChanged((<a href="api-events.html#weatherchanged">WeatherChanged</a> event) -&gt; ...)</code></p>
-<p>What falls changed: its kind or its strength (<code>World.weather</code>), as a spell begins or ends or a plugin holds a weather.</p>
+<p>The weather changed in kind or strength (<code>World.weather</code>), because a spell of weather began or ended or a plugin set it.</p>
 <div class="table"><table class="ref"><tr><th>Field</th><th>Description</th></tr>
 <tr><td class="sig"><code class="rs">event.before: <a href="api-world.html#weather">Weather</a></code><code class="java"><a href="api-world.html#weather">Weather</a> event.before()</code></td><td>What it was.</td></tr>
 <tr><td class="sig"><code class="rs">event.after: <a href="api-world.html#weather">Weather</a></code><code class="java"><a href="api-world.html#weather">Weather</a> event.after()</code></td><td>What it is now.</td></tr>
@@ -594,6 +594,6 @@
 <div class="pager"><a class="prev" href="api.html">← Overview</a><a class="next" href="api-server.html">Server →</a></div>
 <footer>VoxelMon is made by K-Gaming Network. <a href="https://github.com/Karagra/voxelmon-server/releases">Downloads</a> · <a href="https://karagra.github.io/voxelmon-legal/">Privacy policy</a> · <a href="https://karagra.github.io/voxelmon-legal/terms-of-service.html">Terms of service</a></footer>
 </div>
-<script src="search.js?v=c3c60235a5"></script>
+<script src="search.js?v=c8d02ed0f9"></script>
 </body>
 </html>

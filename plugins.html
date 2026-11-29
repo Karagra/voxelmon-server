@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plugins and content packs · VoxelMon Server</title>
-<link rel="stylesheet" href="style.css?v=317ea0a27c">
+<link rel="stylesheet" href="style.css?v=b73915b54e">
 <script>(function(){var d=document.documentElement;d.dataset.lang="rs";try{var s=localStorage;if(s.getItem("voxelmon-lang")==="java")d.dataset.lang="java";var t=s.getItem("voxelmon-theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}})()</script>
 </head>
 <body>
@@ -30,6 +30,7 @@
 <li><a href="#one-api-for-both-languages">One API for both languages</a></li>
 <li><a href="#no-text-chat">No text chat</a></li>
 <li><a href="#safety">Safety</a></li>
+<li><a href="#licence">Licence</a></li>
 </ul>
 </li>
 <li><a href="api-basics.html">Writing a plugin</a></li>
@@ -111,8 +112,12 @@
 <li>The server's owner approves each plugin and pack by its exact files. A changed file has to be approved again, and nothing updates itself.</li>
 <li>Each plugin's manifest lists what it needs, such as saving files or reaching the internet. A Rust plugin gets nothing else.</li>
 <li>Content packs have hard size limits, and the headset checks every file before using it.</li>
-<li>A Java plugin can do anything the server's user can. Run the server under its own user or in <a href="docker.html">Docker</a>, so that is only the server's own folder.</li>
+<li>A Java plugin can do anything the server's user can. Run the server under its own user or in <a href="docker.html">Docker</a> (the <code>:java</code> image), so that is only the server's own folder.</li>
+<li>A plugin cannot approve, stop or reload plugins or packs. Only the owner can, at the console.</li>
 </ul>
+
+<h2 id="licence">Licence</h2>
+<p>The plugin kits and the examples in the download's <code>sdk/</code> folder are open source: MIT or Apache-2.0, whichever you choose (<code>sdk/LICENSE-MIT</code>, <code>sdk/LICENSE-APACHE</code>). Build on them, change them and share what you make; your plugins and packs are your own. The server itself is not open source.</p>
 </main>
 <div class="pager"><a class="prev" href="docker.html">← Docker</a><a class="next" href="api-basics.html">Writing a plugin →</a></div>
 <footer>VoxelMon is made by K-Gaming Network. <a href="https://github.com/Karagra/voxelmon-server/releases">Downloads</a> · <a href="https://karagra.github.io/voxelmon-legal/">Privacy policy</a> · <a href="https://karagra.github.io/voxelmon-legal/terms-of-service.html">Terms of service</a></footer>
@@ -123,8 +128,9 @@
 <li><a href="#one-api-for-both-languages">One API for both languages</a></li>
 <li><a href="#no-text-chat">No text chat</a></li>
 <li><a href="#safety">Safety</a></li>
+<li><a href="#licence">Licence</a></li>
 </ul></aside>
 </div>
-<script src="search.js?v=317ea0a27c"></script>
+<script src="search.js?v=b73915b54e"></script>
 </body>
 </html>

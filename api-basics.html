@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Writing a plugin · VoxelMon Server</title>
-<link rel="stylesheet" href="style.css?v=317ea0a27c">
+<link rel="stylesheet" href="style.css?v=b73915b54e">
 <script>(function(){var d=document.documentElement;d.dataset.lang="rs";try{var s=localStorage;if(s.getItem("voxelmon-lang")==="java")d.dataset.lang="java";var t=s.getItem("voxelmon-theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}})()</script>
 </head>
 <body>
@@ -323,6 +323,8 @@ server.events().onMenuPressed(event -&gt; {
 <tr><td class="rs"><code>Limit</code></td><td class="java"><code>LIMIT</code></td><td>A limit was reached: too many tasks, commands or stored keys, a fill too large.</td></tr>
 <tr><td class="rs"><code>Failed(why)</code></td><td class="java"><code>FAILED</code></td><td>It could not be done, and the text says why. A call the server does not support yet fails this way and does nothing else.</td></tr>
 </table></div>
+<p class="rs">A handler that panics stops the plugin: the server disables it and says why in the console. Handle the errors a call can return in ordinary play, such as <code>Gone</code> for a player who has just left.</p>
+<p class="java">An exception a handler lets out stops the plugin: the server disables it and prints the stack trace in the console. Catch <code>ApiException</code> where a call can fail in ordinary play, such as <code>GONE</code> for a player who has just left. Use the API only from the server's own calls into your plugin (handlers, commands, tasks), never from a thread you start.</p>
 <p>One rule applies inside a handler for an event that can be stopped. A call there that changes the world and returns nothing is held until the event is over, then made. A call that changes the world and returns something fails, because its answer cannot be known yet.</p>
 
 <h2 id="limits">Limits</h2>
@@ -353,6 +355,6 @@ server.events().onMenuPressed(event -&gt; {
 <li><a href="#limits">Limits</a></li>
 </ul></aside>
 </div>
-<script src="search.js?v=317ea0a27c"></script>
+<script src="search.js?v=b73915b54e"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Docker · VoxelMon Server</title>
-<link rel="stylesheet" href="style.css?v=317ea0a27c">
+<link rel="stylesheet" href="style.css?v=b73915b54e">
 <script>(function(){var d=document.documentElement;d.dataset.lang="rs";try{var s=localStorage;if(s.getItem("voxelmon-lang")==="java")d.dataset.lang="java";var t=s.getItem("voxelmon-theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}})()</script>
 </head>
 <body>
@@ -25,6 +25,8 @@
 <li><a href="#docker-compose">Docker Compose</a></li>
 <li><a href="#settings">Settings</a></li>
 <li><a href="#updating">Updating</a></li>
+<li><a href="#java-plugins">Java plugins</a></li>
+<li><a href="#locking-it-down">Locking it down</a></li>
 <li><a href="#what-is-in-the-image">What is in the image</a></li>
 </ul>
 </li>
@@ -91,7 +93,7 @@
 docker logs voxelmon        # the join code is near the top</code></pre>
 <ul>
 <li><strong><code>--network host</code></strong>: the server makes its join code from its own network address and answers codes on your network. Inside Docker's own private network it would see the wrong address, and players on your network could not find it.</li>
-<li><strong><code>-v voxelmon:/data</code></strong>: the world, <code>server.toml</code> and the blocked list live in the <code>voxelmon</code> volume, so they survive updates. Use a folder instead (<code>-v /srv/voxelmon:/data</code>) to edit <code>server.toml</code> directly.</li>
+<li><strong><code>-v voxelmon:/data</code></strong>: the world, <code>server.toml</code> and the blocked list live in the <code>voxelmon</code> volume, so they survive updates. Use a folder instead (<code>-v /srv/voxelmon:/data</code>) to edit <code>server.toml</code> directly; the server's user in the image has the ID 999 and must own that folder: <code>sudo chown 999 /srv/voxelmon</code>.</li>
 <li><strong><code>--stop-timeout 20</code></strong>: <code>docker stop</code> asks the server to stop as the <code>stop</code> command does: players are told and the world is saved. This gives it time.</li>
 <li><strong><code>-it</code></strong>: keeps a console you can reach with <code>docker attach voxelmon</code>. Leave it with Ctrl-P then Ctrl-Q; Ctrl-C there stops the server.</li>
 </ul>
@@ -118,12 +120,28 @@ docker attach voxelmon</code></pre>
 
 <h2 id="updating">Updating</h2>
 <pre><code>docker pull ghcr.io/karagra/voxelmon-server:latest
-docker rm -f voxelmon
+docker stop voxelmon        # players are told and the world is saved
+docker rm voxelmon
 docker run ...              # as above; the volume keeps the world</code></pre>
+<div class="note">Stop the container before removing it. <code>docker rm -f</code> and <code>docker kill</code> end the server at once, and whatever happened since its last save is lost.</div>
 <p>To stay on one version, use its tag (for example <code>:0.1.0</code>) instead of <code>:latest</code>, and change it when your players update their game.</p>
 
+<h2 id="java-plugins">Java plugins</h2>
+<p>The image above runs Rust plugins. For Java plugins use the <code>:java</code> tag (or a version's, such as <code>:0.1.0-java</code>): the same image with Java 25 in it.</p>
+
+<h2 id="locking-it-down">Locking it down</h2>
+<p>The server writes nowhere but <code>/data</code> and needs no privileges, so the container can be given none. Worth doing on any server that runs plugins you did not write:</p>
+<pre><code>docker run -d -it --name voxelmon \
+  --network host \
+  --stop-timeout 20 \
+  --read-only --tmpfs /tmp \
+  --cap-drop ALL --security-opt no-new-privileges \
+  -v voxelmon:/data \
+  ghcr.io/karagra/voxelmon-server:latest</code></pre>
+<p>In a Compose file the same four are <code>read_only: true</code>, <code>tmpfs: [/tmp]</code>, <code>cap_drop: [ALL]</code> and <code>security_opt: [no-new-privileges:true]</code>.</p>
+
 <h2 id="what-is-in-the-image">What is in the image</h2>
-<p>A small Debian base, the Linux server and Epic's library. The server runs as its own limited user, <code>voxelmon</code>, which can write only to <code>/data</code>.</p>
+<p>A small Debian base, the Linux server and Epic's library. The server runs as its own limited user, <code>voxelmon</code> (ID 999), which can write only to <code>/data</code>.</p>
 </main>
 <div class="pager"><a class="prev" href="network.html">← Networking</a><a class="next" href="plugins.html">Overview →</a></div>
 <footer>VoxelMon is made by K-Gaming Network. <a href="https://github.com/Karagra/voxelmon-server/releases">Downloads</a> · <a href="https://karagra.github.io/voxelmon-legal/">Privacy policy</a> · <a href="https://karagra.github.io/voxelmon-legal/terms-of-service.html">Terms of service</a></footer>
@@ -134,9 +152,11 @@ docker run ...              # as above; the volume keeps the world</code></pre>
 <li><a href="#docker-compose">Docker Compose</a></li>
 <li><a href="#settings">Settings</a></li>
 <li><a href="#updating">Updating</a></li>
+<li><a href="#java-plugins">Java plugins</a></li>
+<li><a href="#locking-it-down">Locking it down</a></li>
 <li><a href="#what-is-in-the-image">What is in the image</a></li>
 </ul></aside>
 </div>
-<script src="search.js?v=317ea0a27c"></script>
+<script src="search.js?v=b73915b54e"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Player · VoxelMon Server</title>
-<link rel="stylesheet" href="style.css?v=47b9a6d144">
+<link rel="stylesheet" href="style.css?v=ec115f44b0">
 <script>(function(){var d=document.documentElement;d.dataset.lang="rs";try{var s=localStorage;if(s.getItem("voxelmon-lang")==="java")d.dataset.lang="java";var t=s.getItem("voxelmon-theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}})()</script>
 </head>
 <body>
@@ -87,7 +87,7 @@
 <div class="table"><table class="ref"><tr><th>Method</th><th>Description</th></tr>
 <tr id="player-id" data-name="Player.id"><td class="sig"><code class="rs">fn id(&amp;self) -&gt; Result&lt;<a href="api-types.html#playerid">PlayerId</a>&gt;</code><code class="java">String id()</code></td><td>Their lasting ID.</td></tr>
 <tr id="player-name" data-name="Player.name"><td class="sig"><code class="rs">fn name(&amp;self) -&gt; Result&lt;String&gt;</code><code class="java">String name()</code></td><td>Their store account&#x27;s name.</td></tr>
-<tr id="player-called" data-name="Player.called"><td class="sig"><code class="rs">fn called(&amp;self) -&gt; Result&lt;String&gt;</code><code class="java">String called()</code></td><td>What everyone sees: their name, with a #number while another player has the same name.</td></tr>
+<tr id="player-called" data-name="Player.called"><td class="sig"><code class="rs">fn called(&amp;self) -&gt; Result&lt;String&gt;</code><code class="java">String called()</code></td><td>What everyone sees: their name and its #number (KARAGRA#0377), or PLAYER n for a player with no name.</td></tr>
 <tr id="player-number" data-name="Player.number"><td class="sig"><code class="rs">fn number(&amp;self) -&gt; Result&lt;i64&gt;</code><code class="java">long number()</code></td><td>Their number in this session, as the console&#x27;s <code>list</code> shows it (from 1).</td></tr>
 <tr id="player-store" data-name="Player.store"><td class="sig"><code class="rs">fn store(&amp;self) -&gt; Result&lt;<a href="api-types.html#store">Store</a>&gt;</code><code class="java"><a href="api-types.html#store">Store</a> store()</code></td><td>Which store their account is from.</td></tr>
 <tr id="player-position" data-name="Player.position"><td class="sig"><code class="rs">fn position(&amp;self) -&gt; Result&lt;<a href="api-types.html#place">Place</a>&gt;</code><code class="java"><a href="api-types.html#place">Place</a> position()</code></td><td>Where their feet are.</td></tr>
@@ -187,6 +187,6 @@
 <li><a href="#events">Events</a></li>
 </ul></aside>
 </div>
-<script src="search.js?v=47b9a6d144"></script>
+<script src="search.js?v=ec115f44b0"></script>
 </body>
 </html>
